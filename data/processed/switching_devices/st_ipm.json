@@ -1,0 +1,208 @@
+[
+    {
+        "company": "STMicroelectronics",
+        "component_group": "ipm",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 52,
+        "source_section": "Power Modules and IPM",
+        "device_category": "Intelligent Power Module",
+        "product_family": "SLLIMM",
+        "part_number": "SLLIMM",
+        "is_exact_part_number": false,
+        "switch_type": [
+            "IGBT",
+            "MOSFET",
+            "SJ-MOSFET"
+        ],
+        "integrated_functions": [
+            "six power switches",
+            "gate drivers",
+            "three-phase inverter configuration"
+        ],
+        "voltage_rating_v": null,
+        "voltage_range_text": "",
+        "current_rating_a": null,
+        "power_range_text": "10 W to 7 kW",
+        "switching_frequency_text": "up to 20 kHz",
+        "package": "fully molded / DBC, through-hole / SMD",
+        "applications": [
+            "home appliances",
+            "low-power motor drive",
+            "medium-power motor drive",
+            "HVAC",
+            "servo motors",
+            "industrial drives"
+        ],
+        "key_features": [
+            "compact intelligent power module",
+            "high efficiency",
+            "reduced BOM",
+            "smaller weight",
+            "high reliability",
+            "robust EMI behavior"
+        ],
+        "evidence_text": "SLLIMM families are compact, high efficiency, dual-in-line Intelligent Power Modules. They combine six power switches and drivers in an inverter configuration for 3-phase inverters and motor drives up to 20 kHz, with application power range from 10 W to 7 kW.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "ipm",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 52,
+        "source_section": "Power Modules and IPM",
+        "device_category": "Intelligent Power Module",
+        "product_family": "SLLIMM 2nd series",
+        "part_number": "STGIF5CH60TS-L / STGIF7CH60TS-L / STGIB8CH60TS-L / STGIB10CH60TS-L / STGIF10CH60TS-L / STGIB15CH60TS-L",
+        "is_exact_part_number": true,
+        "switch_type": [
+            "IGBT",
+            "MOSFET"
+        ],
+        "integrated_functions": [
+            "three-phase inverter power stage",
+            "gate driver",
+            "protection functions"
+        ],
+        "voltage_rating_v": null,
+        "voltage_range_text": "",
+        "current_rating_a": null,
+        "power_range_text": "500 W to 1500 W evaluation board range",
+        "switching_frequency_text": "",
+        "package": "",
+        "applications": [
+            "motor control",
+            "pumps",
+            "compressors",
+            "fans",
+            "home appliances"
+        ],
+        "key_features": [
+            "SLLIMM 2nd series IPM",
+            "motor control power board compatible",
+            "integrated inverter solution"
+        ],
+        "evidence_text": "Evaluation boards list STGIF5CH60TS-L, STGIF7CH60TS-L, STGIB8CH60TS-L, STGIB10CH60TS-L, STGIF10CH60TS-L and STGIB15CH60TS-L as SLLIMM 2nd series IPM devices for 500 W to 1500 W motor control power boards.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "ipm",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 52,
+        "source_section": "Power Modules and IPM",
+        "device_category": "Intelligent Power Module",
+        "product_family": "SLLIMM-nano",
+        "part_number": "STGIPQ3H60T-H / STGIPQ5C60T-HZ / STGIPQ8C60T-HZ",
+        "is_exact_part_number": true,
+        "switch_type": [
+            "IGBT",
+            "MOSFET"
+        ],
+        "integrated_functions": [
+            "three-phase inverter power stage",
+            "gate driver",
+            "protection functions"
+        ],
+        "voltage_rating_v": null,
+        "voltage_range_text": "",
+        "current_rating_a": null,
+        "power_range_text": "300 W to 600 W evaluation board range",
+        "switching_frequency_text": "",
+        "package": "",
+        "applications": [
+            "motor control",
+            "pumps",
+            "compressors",
+            "fans",
+            "high-end power tools",
+            "home appliances"
+        ],
+        "key_features": [
+            "SLLIMM-nano IPM",
+            "compact IPM",
+            "motor control power board compatible"
+        ],
+        "evidence_text": "Evaluation boards list STGIPQ3H60T-H, STGIPQ5C60T-HZ and STGIPQ8C60T-HZ as SLLIMM-nano IPM devices for 300 W to 600 W motor control power boards.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "ipm",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 52,
+        "source_section": "Power Modules and IPM",
+        "device_category": "Intelligent Power Module",
+        "product_family": "SLLIMM-nano SMD",
+        "part_number": "STIPNS1M50T-H / STIPN2M50T-H",
+        "is_exact_part_number": true,
+        "switch_type": [
+            "MOSFET"
+        ],
+        "integrated_functions": [
+            "three-phase inverter power stage",
+            "gate driver",
+            "protection functions"
+        ],
+        "voltage_rating_v": null,
+        "voltage_range_text": "",
+        "current_rating_a": null,
+        "power_range_text": "60 W to 100 W evaluation board range",
+        "switching_frequency_text": "",
+        "package": "SMD",
+        "applications": [
+            "small motor control",
+            "pumps",
+            "fans",
+            "small appliances"
+        ],
+        "key_features": [
+            "SLLIMM-nano SMD IPM",
+            "MOSFET-based IPM",
+            "compact low-power inverter module"
+        ],
+        "evidence_text": "Evaluation boards list STIPNS1M50T-H and STIPN2M50T-H as SLLIMM-nano SMD IPM MOSFET devices for 60 W to 100 W motor control power boards.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "ipm",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 10,
+        "source_section": "3-phase Induction Motor",
+        "device_category": "Intelligent Power Module",
+        "product_family": "SLLIMM / System-in-Package PWD",
+        "part_number": "STGIxxyyzz / STIxxyyzz / PWD5T60",
+        "is_exact_part_number": false,
+        "switch_type": [
+            "IGBT",
+            "MOSFET"
+        ],
+        "integrated_functions": [
+            "three-phase inverter",
+            "gate driving stage"
+        ],
+        "voltage_rating_v": null,
+        "voltage_range_text": "",
+        "current_rating_a": null,
+        "power_range_text": "",
+        "switching_frequency_text": "",
+        "package": "",
+        "applications": [
+            "3-phase induction motor",
+            "ACIM",
+            "higher power motor drive"
+        ],
+        "key_features": [
+            "3-phase inverter",
+            "IGBT and MOSFET based",
+            "integrated power stage"
+        ],
+        "evidence_text": "For 3-phase induction motors, the IPM product family includes SLLIMM 2nd series, SLLIMM-HP, SLLIMM-nano 2nd series and System-in-Package PWD, described as 3-phase inverter, IGBT and MOSFET based.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    }
+]

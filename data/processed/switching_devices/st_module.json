@@ -1,0 +1,393 @@
+[
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 52,
+        "source_section": "Power Modules and IPM",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK",
+        "part_number": "ACEPACK",
+        "is_exact_part_number": false,
+        "topology": "",
+        "switch_type": [
+            "IGBT",
+            "MOSFET",
+            "SiC"
+        ],
+        "voltage_rating_v": null,
+        "voltage_range_text": "",
+        "current_rating_a": null,
+        "power_range_text": "tens of watts to 30 kW",
+        "package": "",
+        "integrated_functions": [
+            "power switching devices",
+            "power module package"
+        ],
+        "applications": [
+            "motor drives",
+            "industrial automation",
+            "fan",
+            "UPS",
+            "solar",
+            "welding",
+            "e-chargers"
+        ],
+        "key_features": [
+            "highly integrated power module",
+            "high efficiency",
+            "flexible and robust design",
+            "wide current capability",
+            "wide breakdown voltage options",
+            "space-saving package"
+        ],
+        "evidence_text": "ST power module portfolio includes ACEPACK Power Modules for power switching applications. The portfolio targets flexible and robust designs ranging from tens of watts up to 30 kW.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 1 / ACEPACK 2",
+        "part_number": "A1P25S12M3 / A1P35S12M3 / A1C15S12M3 / A1P50S65M2 / A2C25S12M3 / A2C35S12M3 / A2P75S12M3 / A2C50S65M2",
+        "is_exact_part_number": true,
+        "topology": "Six-Pack / CIB",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": null,
+        "voltage_range_text": "650 V to 1200 V",
+        "current_rating_a": null,
+        "current_range_text": "15 A to 75 A",
+        "power_range_text": "3 kW to 30 kW",
+        "package": "ACEPACK 1 / ACEPACK 2",
+        "integrated_functions": [
+            "power switches",
+            "NTC thermistor",
+            "soft and fast recovery diode"
+        ],
+        "applications": [
+            "motor drive",
+            "converter system",
+            "HVAC",
+            "pumps",
+            "industrial drives"
+        ],
+        "key_features": [
+            "Six-Pack and CIB topologies",
+            "embedded NTC thermistor",
+            "best compromise between conduction and switching loss",
+            "up to 20 kHz hard-switching",
+            "PressFIT and solder pin options",
+            "low stray inductance",
+            "175 °C maximum junction temperature"
+        ],
+        "evidence_text": "ACEPACK 1 and ACEPACK 2 Power Modules use Sixpack and Converter Inverter Brake topologies. They include embedded NTC thermistor, 15 to 75 A current rating, 650 to 1200 V breakdown voltage, and target 3 to 30 kW applications.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK product table",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 1",
+        "part_number": "A1P25S12M3 / A1P25S12M3-F",
+        "is_exact_part_number": true,
+        "topology": "Six-Pack",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": 1200,
+        "voltage_range_text": "1200 V",
+        "current_rating_a": 25,
+        "current_range_text": "25 A",
+        "power_range_text": "",
+        "package": "A1",
+        "integrated_functions": [
+            "Six-Pack power module",
+            "NTC"
+        ],
+        "applications": [
+            "motor drive",
+            "industrial drive"
+        ],
+        "key_features": [
+            "1200 V",
+            "25 A",
+            "2500 Vrms/min isolation"
+        ],
+        "evidence_text": "A1P25S12M3/-F is listed as ACEPACK 1, Six-Pack topology, 1200 V, 25 A, 2500 Vrms/min max isolation voltage.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK product table",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 1",
+        "part_number": "A1P35S12M3 / A1P35S12M3-F",
+        "is_exact_part_number": true,
+        "topology": "Six-Pack",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": 1200,
+        "voltage_range_text": "1200 V",
+        "current_rating_a": 35,
+        "current_range_text": "35 A",
+        "power_range_text": "",
+        "package": "A1",
+        "integrated_functions": [
+            "Six-Pack power module",
+            "NTC"
+        ],
+        "applications": [
+            "motor drive",
+            "industrial drive"
+        ],
+        "key_features": [
+            "1200 V",
+            "35 A",
+            "2500 Vrms/min isolation"
+        ],
+        "evidence_text": "A1P35S12M3/-F is listed as ACEPACK 1, Six-Pack topology, 1200 V, 35 A, 2500 Vrms/min max isolation voltage.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK product table",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 1",
+        "part_number": "A1C15S12M3 / A1C15S12M3-F",
+        "is_exact_part_number": true,
+        "topology": "CIB",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": 1200,
+        "voltage_range_text": "1200 V",
+        "current_rating_a": 15,
+        "current_range_text": "15 A",
+        "power_range_text": "",
+        "package": "A1",
+        "integrated_functions": [
+            "CIB power module",
+            "NTC"
+        ],
+        "applications": [
+            "motor drive",
+            "inverter",
+            "brake converter"
+        ],
+        "key_features": [
+            "1200 V",
+            "15 A",
+            "CIB topology"
+        ],
+        "evidence_text": "A1C15S12M3/-F is listed as ACEPACK 1, CIB topology, 1200 V, 15 A.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK product table",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 1",
+        "part_number": "A1P50S65M2 / A1P50S65M2-F",
+        "is_exact_part_number": true,
+        "topology": "Six-Pack",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": 650,
+        "voltage_range_text": "650 V",
+        "current_rating_a": 50,
+        "current_range_text": "50 A",
+        "power_range_text": "",
+        "package": "A1",
+        "integrated_functions": [
+            "Six-Pack power module",
+            "NTC"
+        ],
+        "applications": [
+            "HVAC",
+            "pumps",
+            "industrial drives"
+        ],
+        "key_features": [
+            "650 V",
+            "50 A",
+            "Six-Pack topology"
+        ],
+        "evidence_text": "A1P50S65M2/-F is listed as ACEPACK 1, Six-Pack topology, 650 V, 50 A. Evaluation tools show A1P50S65M2 used in STEVAL-AP1PF50M1 for HVAC, pumps and industrial drives.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK product table",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 2",
+        "part_number": "A2C25S12M3 / A2C25S12M3-F",
+        "is_exact_part_number": true,
+        "topology": "CIB",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": 1200,
+        "voltage_range_text": "1200 V",
+        "current_rating_a": 25,
+        "current_range_text": "25 A",
+        "power_range_text": "",
+        "package": "A2",
+        "integrated_functions": [
+            "CIB power module",
+            "NTC"
+        ],
+        "applications": [
+            "motor drive",
+            "industrial drive"
+        ],
+        "key_features": [
+            "1200 V",
+            "25 A",
+            "CIB topology"
+        ],
+        "evidence_text": "A2C25S12M3/-F is listed as ACEPACK 2, CIB topology, 1200 V, 25 A.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK product table",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 2",
+        "part_number": "A2C35S12M3 / A2C35S12M3-F",
+        "is_exact_part_number": true,
+        "topology": "CIB",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": 1200,
+        "voltage_range_text": "1200 V",
+        "current_rating_a": 35,
+        "current_range_text": "35 A",
+        "power_range_text": "",
+        "package": "A2",
+        "integrated_functions": [
+            "CIB power module",
+            "NTC"
+        ],
+        "applications": [
+            "motor drive",
+            "industrial drive",
+            "pumps",
+            "motion/servo control"
+        ],
+        "key_features": [
+            "1200 V",
+            "35 A",
+            "CIB topology"
+        ],
+        "evidence_text": "A2C35S12M3/-F is listed as ACEPACK 2, CIB topology, 1200 V, 35 A. Evaluation tools show A2C35S12M3-F in STEVAL-HKI001V1 for pumps, motion/servo control and industrial motor drives.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK product table",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 2",
+        "part_number": "A2P75S12M3 / A2P75S12M3-F",
+        "is_exact_part_number": true,
+        "topology": "Six-Pack",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": 1200,
+        "voltage_range_text": "1200 V",
+        "current_rating_a": 75,
+        "current_range_text": "75 A",
+        "power_range_text": "",
+        "package": "A2",
+        "integrated_functions": [
+            "Six-Pack power module",
+            "NTC"
+        ],
+        "applications": [
+            "motor drive",
+            "industrial drive"
+        ],
+        "key_features": [
+            "1200 V",
+            "75 A",
+            "Six-Pack topology"
+        ],
+        "evidence_text": "A2P75S12M3/-F is listed as ACEPACK 2, Six-Pack topology, 1200 V, 75 A.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    },
+    {
+        "company": "STMicroelectronics",
+        "component_group": "power_module",
+        "source_document": "ST_motor_control_brochure.pdf",
+        "source_page": 56,
+        "source_section": "ACEPACK product table",
+        "device_category": "Power Module",
+        "product_family": "ACEPACK 2",
+        "part_number": "A2C50S65M2 / A2C50S65M2-F",
+        "is_exact_part_number": true,
+        "topology": "CIB",
+        "switch_type": [
+            "IGBT"
+        ],
+        "voltage_rating_v": 650,
+        "voltage_range_text": "650 V",
+        "current_rating_a": 50,
+        "current_range_text": "50 A",
+        "power_range_text": "",
+        "package": "A2",
+        "integrated_functions": [
+            "CIB power module",
+            "NTC"
+        ],
+        "applications": [
+            "motor drive",
+            "industrial drive"
+        ],
+        "key_features": [
+            "650 V",
+            "50 A",
+            "CIB topology"
+        ],
+        "evidence_text": "A2C50S65M2/-F is listed as ACEPACK 2, CIB topology, 650 V, 50 A.",
+        "datasheet_status": "needed",
+        "review_status": "draft"
+    }
+]

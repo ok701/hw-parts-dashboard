@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST Switching Device Dashboard Preview</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f4f7f6; color: #333; }
+        h1 { color: #2c3e50; }
+        .stats { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+        .stat-card { background: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stat-card h3 { margin: 0 0 10px 0; font-size: 14px; color: #7f8c8d; }
+        .stat-card .value { font-size: 24px; font-weight: bold; color: #2980b9; }
+        
+        .controls { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .control-group { display: flex; flex-direction: column; gap: 5px; min-width: 150px; }
+        .control-group label { font-size: 13px; font-weight: bold; color: #2c3e50; }
+        .control-group select, .control-group input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        
+        .table-container { overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #f8f9fa; font-weight: 600; color: #2c3e50; position: sticky; top: 0; }
+        tr:hover { background-color: #f1f8ff; }
+        
+        .error { color: #e74c3c; font-weight: bold; padding: 20px; background: #fadbd8; border-radius: 8px; margin-bottom: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>ST Switching Device Dashboard Preview</h1>
+    
+    <div id="error-msg" class="error">
+        Error loading data. If you are opening this file directly in the browser (file://), CORS policy might block fetching JSON. 
+        Please run a local server (e.g., <code>python -m http.server 8000</code> in the motor-rag directory) and access via <code>http://localhost:8000/data/processed/switching_devices/st_dashboard_preview.html</code>.
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Items</h3>
+            <div class="value" id="total-items">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Component Group Breakdown</h3>
+            <div id="group-breakdown" style="font-size: 14px; color: #555; line-height: 1.5;"></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label>Search (Part Number / Family)</label>
+            <input type="text" id="search-text" placeholder="Type to search...">
+        </div>
+        <div class="control-group">
+            <label>Component Group</label>
+            <select id="filter-group"><option value="">All</option></select>
+        </div>
+        <div class="control-group">
+            <label>Device Type</label>
+            <select id="filter-device"><option value="">All</option></select>
+        </div>
+        <div class="control-group">
+            <label>Datasheet Status</label>
+            <select id="filter-datasheet"><option value="">All</option></select>
+        </div>
+        <div class="control-group">
+            <label>Review Status</label>
+            <select id="filter-review"><option value="">All</option></select>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table id="data-table">
+            <thead>
+                <tr id="table-header"></tr>
+            </thead>
+            <tbody id="table-body">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        let allData = [];
+        let columnsDef = [];
+
+        async function init() {
+            try {
+                // Fetch column definitions and data
+                // Note: The file we verified earlier was named st_all.json
+                const [colsRes, dataRes] = await Promise.all([
+                    fetch('dashboard_columns.json'),
+                    fetch('st_all.json')
+                ]);
+
+                if (!colsRes.ok || !dataRes.ok) {
+                    throw new Error('Failed to fetch local JSON files.');
+                }
+
+                columnsDef = await colsRes.json();
+                allData = await dataRes.json();
+
+                setupTableHeaders();
+                calculateStats();
+                populateFilters();
+                renderTable(allData);
+
+                // Add event listeners for filtering
+                document.getElementById('search-text').addEventListener('input', applyFilters);
+                document.getElementById('filter-group').addEventListener('change', applyFilters);
+                document.getElementById('filter-device').addEventListener('change', applyFilters);
+                document.getElementById('filter-datasheet').addEventListener('change', applyFilters);
+                document.getElementById('filter-review').addEventListener('change', applyFilters);
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function setupTableHeaders() {
+            const tr = document.getElementById('table-header');
+            columnsDef.forEach(col => {
+                const th = document.createElement('th');
+                th.textContent = col.label;
+                tr.appendChild(th);
+            });
+        }
+
+        function calculateStats() {
+            document.getElementById('total-items').textContent = allData.length;
+            
+            const groupCounts = {};
+            allData.forEach(item => {
+                const group = item.component_group || 'Unknown';
+                groupCounts[group] = (groupCounts[group] || 0) + 1;
+            });
+
+            const breakdownEl = document.getElementById('group-breakdown');
+            breakdownEl.innerHTML = Object.entries(groupCounts)
+                .sort()
+                .map(([group, count]) => `<strong>${group}</strong>: ${count}`)
+                .join('<br>');
+        }
+
+        function populateFilters() {
+            const getUniqueValues = (field) => {
+                return [...new Set(allData.map(item => item[field]).filter(Boolean))].sort();
+            };
+
+            const fillSelect = (id, values) => {
+                const select = document.getElementById(id);
+                values.forEach(val => {
+                    const option = document.createElement('option');
+                    option.value = val;
+                    option.textContent = val;
+                    select.appendChild(option);
+                });
+            };
+
+            fillSelect('filter-group', getUniqueValues('component_group'));
+            fillSelect('filter-device', getUniqueValues('device_category'));
+            fillSelect('filter-datasheet', getUniqueValues('datasheet_status'));
+            fillSelect('filter-review', getUniqueValues('review_status'));
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('search-text').value.toLowerCase();
+            const filterGroup = document.getElementById('filter-group').value;
+            const filterDevice = document.getElementById('filter-device').value;
+            const filterDatasheet = document.getElementById('filter-datasheet').value;
+            const filterReview = document.getElementById('filter-review').value;
+
+            const filteredData = allData.filter(item => {
+                // Check text search
+                const part = (item.part_number || '').toLowerCase();
+                const family = (item.product_family || '').toLowerCase();
+                if (search && !part.includes(search) && !family.includes(search)) {
+                    return false;
+                }
+
+                // Check dropdowns
+                if (filterGroup && item.component_group !== filterGroup) return false;
+                if (filterDevice && item.device_category !== filterDevice) return false;
+                if (filterDatasheet && item.datasheet_status !== filterDatasheet) return false;
+                if (filterReview && item.review_status !== filterReview) return false;
+
+                return true;
+            });
+
+            renderTable(filteredData);
+            document.getElementById('total-items').textContent = filteredData.length;
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = ''; // clear
+
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                columnsDef.forEach(col => {
+                    const td = document.createElement('td');
+                    let val = item[col.field];
+                    
+                    if (Array.isArray(val)) {
+                        val = val.join(', ');
+                    }
+                    
+                    td.textContent = val || '-';
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Run
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switching Devices Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #20242a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --line-soft: #edf0f4;
+      --accent: #0f766e;
+      --accent-soft: #d9f3ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    main {
+      width: min(1500px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 32px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .global-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .add-part-button {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .add-part-button:hover {
+      background: #0a5c57;
+      border-color: #0a5c57;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-card,
+    .filters,
+    .table-wrap,
+    .detail-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .summary-card {
+      padding: 14px 16px;
+    }
+
+    .summary-label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .summary-value {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(240px, 1.6fr) repeat(4, minmax(150px, 1fr));
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      min-height: 16px;
+      padding: 0;
+      accent-color: var(--accent);
+    }
+
+    .result-line {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .table-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .selection-count {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: calc(100vh - 260px);
+    }
+
+    .dashboard-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+      gap: 16px;
+      align-items: start;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #eef2f6;
+      color: #303741;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    th button {
+      width: 100%;
+      min-height: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      text-align: left;
+    }
+
+    th button:hover {
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .sort-mark {
+      display: inline-block;
+      min-width: 14px;
+      margin-left: 5px;
+      color: var(--accent);
+    }
+
+    .select-column {
+      width: 42px;
+      text-align: center;
+    }
+
+    td {
+      max-width: 260px;
+      overflow-wrap: anywhere;
+    }
+
+    tr:hover td {
+      background: #f8fbfb;
+    }
+
+    tbody tr {
+      cursor: pointer;
+    }
+
+    tbody tr.selected td {
+      background: var(--accent-soft);
+    }
+
+    .detail-panel {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      padding: 16px;
+    }
+
+    .detail-panel h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      min-height: 36px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .primary-button {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .row-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #f7f9fb;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .row-label.part {
+      border-color: #b9e4d9;
+      background: var(--accent-soft);
+      color: #075e57;
+    }
+
+    .detail-message {
+      margin-bottom: 12px;
+      padding: 9px 10px;
+      border-radius: 6px;
+      background: #f0f7ff;
+      color: #175078;
+      font-size: 13px;
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .detail-row {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .detail-label {
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .empty,
+    .status {
+      padding: 24px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .error {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border: 1px solid #f3b7b7;
+      border-radius: 8px;
+      background: #fff5f5;
+      color: #9f1239;
+      font-size: 14px;
+    }
+
+    .compare-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(20, 24, 30, 0.45);
+    }
+
+    .compare-panel {
+      width: min(1200px, 100%);
+      max-height: min(760px, calc(100vh - 48px));
+      overflow: auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(20, 24, 30, 0.24);
+    }
+
+    .compare-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .compare-header h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .compare-body {
+      padding: 16px;
+      overflow: auto;
+    }
+
+    .compare-charts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .chart-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+      padding: 12px;
+    }
+
+    .chart-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .chart-svg {
+      width: 100%;
+      min-height: 260px;
+      display: block;
+      background: #fff;
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+    }
+
+    .chart-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .plot-warning {
+      margin-bottom: 12px;
+      padding: 9px 10px;
+      border: 1px solid #f3d28a;
+      border-radius: 6px;
+      background: #fffbeb;
+      color: #8a5a00;
+      font-size: 13px;
+    }
+
+    .compare-table {
+      min-width: 760px;
+      border: 1px solid var(--line);
+    }
+
+    .compare-table th,
+    .compare-table td {
+      min-width: 180px;
+      white-space: normal;
+    }
+
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: 170px;
+      background: #f7f9fb;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .compare-table thead th:first-child {
+      z-index: 3;
+    }
+
+    .compare-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .attach-form {
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+    }
+
+    .attach-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .attach-summary {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    .part-choice {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .part-choice input {
+      margin-top: 2px;
+      width: 16px;
+      min-height: 16px;
+      padding: 0;
+      accent-color: var(--accent);
+    }
+
+    .attach-error {
+      color: #9f1239;
+      font-size: 13px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .spinner-dark {
+      border-color: rgba(0, 0, 0, 0.15);
+      border-top-color: var(--accent);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .review-grid .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .evidence-box {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: pre-wrap;
+      max-height: 120px;
+      overflow: auto;
+    }
+
+    @media (max-width: 920px) {
+      main {
+        width: min(100% - 20px, 1500px);
+        padding-top: 16px;
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters .search {
+        grid-column: 1 / -1;
+      }
+
+      .dashboard-body {
+        grid-template-columns: 1fr;
+      }
+
+      .table-wrap {
+        max-height: none;
+      }
+
+      .table-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .compare-charts {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-panel {
+        position: static;
+        max-height: none;
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Device Finder Chatbot ─────────────────────────────────── */
+    .finder-section {
+      margin-top: 32px;
+    }
+
+    .finder-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .finder-header h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .finder-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      background: linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%);
+      border-radius: 99px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .finder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .finder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .finder-chat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .finder-messages {
+      min-height: 240px;
+      max-height: 560px;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .finder-msg {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .finder-msg-user {
+      align-items: flex-end;
+    }
+
+    .finder-msg-bot {
+      align-items: flex-start;
+    }
+
+    .finder-bubble {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .finder-bubble-user {
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .finder-bubble-bot {
+      background: var(--line-soft);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .finder-bubble-bot.finder-bubble-error {
+      background: #fff5f5;
+      color: #9f1239;
+      border: 1px solid #f3b7b7;
+    }
+
+    .finder-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--line-soft);
+      background: #f9fbfc;
+    }
+
+    .finder-input-row input {
+      flex: 1;
+      min-height: 40px;
+      font-size: 14px;
+    }
+
+    .finder-send-btn {
+      min-height: 40px;
+      padding: 8px 18px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .finder-send-btn:hover:not(:disabled) {
+      background: #0a5c57;
+      border-color: #0a5c57;
+    }
+
+    .finder-hint {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .finder-hint h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .finder-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .finder-example-btn {
+      width: 100%;
+      min-height: auto;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 13px;
+      border-radius: 6px;
+      border-color: var(--line-soft);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.4;
+    }
+
+    .finder-example-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Result cards inside bot messages */
+    .finder-results {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .finder-result-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .finder-result-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .finder-result-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .finder-result-level {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .finder-result-level.group {
+      background: #eef2f6;
+      color: #344054;
+      border: 1px solid var(--line);
+    }
+
+    .finder-result-level.part {
+      background: var(--accent-soft);
+      color: #075e57;
+      border: 1px solid #b9e4d9;
+    }
+
+    .finder-result-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .finder-result-spec {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .finder-result-reason {
+      margin-top: 6px;
+      padding: 5px 8px;
+      background: #f0f7ff;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #175078;
+    }
+
+    .finder-debug-toggle {
+      margin-top: 8px;
+      background: none;
+      border: none;
+      padding: 0;
+      min-height: auto;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .finder-debug-toggle:hover {
+      color: var(--text);
+    }
+
+    .finder-debug-box {
+      margin-top: 6px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: pre-wrap;
+      max-height: 200px;
+      overflow: auto;
+    }
+
+    .finder-thinking {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .finder-dots span {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--muted);
+      animation: finderdot 1.2s infinite;
+    }
+
+    .finder-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .finder-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes finderdot {
+      0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="global-header">
+      <h1>Switching Devices Dashboard</h1>
+      <button class="add-part-button" id="add-part-button" type="button">＋ Add Part</button>
+    </div>
+
+    <section class="summary" aria-label="Summary">
+      <div class="summary-card">
+        <div class="summary-label">Total Devices</div>
+        <div class="summary-value" id="total-count">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Discrete</div>
+        <div class="summary-value" id="discrete-count">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Gate Driver</div>
+        <div class="summary-value" id="gate-driver-count">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">IPM</div>
+        <div class="summary-value" id="ipm-count">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Power Module</div>
+        <div class="summary-value" id="power-module-count">0</div>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filters">
+      <div class="search">
+        <label for="search-input">Search Part Number / Product Family</label>
+        <input id="search-input" type="search" placeholder="Search..." autocomplete="off">
+      </div>
+      <div>
+        <label for="level-filter">Data Level</label>
+        <select id="level-filter">
+          <option value="">All</option>
+          <option value="group">Group</option>
+          <option value="part">Part</option>
+        </select>
+      </div>
+      <div>
+        <label for="component-filter">Component Group</label>
+        <select id="component-filter"></select>
+      </div>
+      <div>
+        <label for="device-filter">Device Type</label>
+        <select id="device-filter"></select>
+      </div>
+      <div>
+        <label for="datasheet-filter">Datasheet Status</label>
+        <select id="datasheet-filter"></select>
+      </div>
+      <div>
+        <label for="review-filter">Review Status</label>
+        <select id="review-filter"></select>
+      </div>
+    </section>
+
+    <div class="error" id="error-message" hidden></div>
+    <div class="table-toolbar">
+      <p class="result-line"><span id="result-count">0</span> matching items</p>
+      <div class="table-actions">
+        <span class="selection-count" id="selection-count">0 selected</span>
+        <button id="compare-button" type="button" disabled>Compare Selected</button>
+        <button id="clear-selection-button" type="button" disabled>Clear Selection</button>
+        <button id="edit-selected-button" type="button" disabled>Edit Selected</button>
+        <button id="delete-selected-button" type="button" disabled>Delete Selected</button>
+      </div>
+    </div>
+
+    <div class="dashboard-body">
+      <section class="table-wrap" aria-label="Candidate table">
+        <div class="status" id="loading-message">Loading dashboard data...</div>
+        <table id="data-table" hidden>
+          <thead>
+            <tr id="table-head"></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <div class="empty" id="empty-state" hidden>No matching items.</div>
+      </section>
+
+      <aside class="detail-panel" aria-label="Candidate detail">
+        <h2>Candidate Detail</h2>
+        <div id="detail-empty" class="status">Select a table row to inspect it.</div>
+        <div id="detail-content" hidden>
+          <div class="detail-actions">
+            <button class="primary-button" id="add-datasheet-button" type="button">Add Datasheet</button>
+            <button id="edit-detail-button" type="button">Edit</button>
+          </div>
+          <div class="detail-message" id="detail-message" hidden></div>
+          <div class="detail-grid" id="detail-grid"></div>
+        </div>
+        <div id="detail-edit-form" hidden>
+          <div class="detail-grid">
+            <div class="attach-group"><label for="inline-edit-display-name">Display Name</label><input
+                id="inline-edit-display-name" type="text"></div>
+            <div class="attach-group"><label for="inline-edit-product-family">Product Family</label><input
+                id="inline-edit-product-family" type="text"></div>
+            <div class="attach-group"><label for="inline-edit-part-number">Part Number</label><input
+                id="inline-edit-part-number" type="text"></div>
+            <div class="attach-group"><label for="inline-edit-voltage-range">Voltage Range</label><input
+                id="inline-edit-voltage-range" type="text"></div>
+            <div class="attach-group"><label for="inline-edit-current-range">Current Range</label><input
+                id="inline-edit-current-range" type="text"></div>
+            <div class="attach-group"><label for="inline-edit-rds-on-range">RDS(on) Range</label><input
+                id="inline-edit-rds-on-range" type="text"></div>
+            <div class="attach-group"><label for="inline-edit-vce-sat">VCE(sat)</label><input id="inline-edit-vce-sat"
+                type="number" step="any"></div>
+            <div class="attach-group"><label for="inline-edit-package">Package</label><input id="inline-edit-package"
+                type="text"></div>
+            <div class="attach-group"><label for="inline-edit-applications">Applications (comma-separated)</label><input
+                id="inline-edit-applications" type="text"></div>
+            <div class="attach-group"><label for="inline-edit-key-features">Key Features (comma-separated)</label><input
+                id="inline-edit-key-features" type="text"></div>
+            <div class="attach-group"><label for="inline-edit-datasheet-status">Datasheet Status</label><input
+                id="inline-edit-datasheet-status" type="text"></div>
+          </div>
+          <div class="detail-actions" style="margin-top: 16px;">
+            <button class="primary-button" id="save-inline-edit-button" type="button">Save</button>
+            <button id="cancel-inline-edit-button" type="button">Cancel</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="compare-modal" id="compare-modal" aria-label="Compare selected candidates" hidden>
+      <div class="compare-panel">
+        <div class="compare-header">
+          <h2>Compare Selected</h2>
+          <button id="close-compare-button" type="button">Close Compare</button>
+        </div>
+        <div class="compare-body" id="compare-body"></div>
+      </div>
+    </section>
+
+    <section class="compare-modal" id="datasheet-modal" aria-label="Attach datasheet" hidden>
+      <div class="compare-panel">
+        <div class="compare-header">
+          <h2>Attach Datasheet</h2>
+          <button id="close-datasheet-button" type="button">Close</button>
+        </div>
+        <div class="attach-form">
+          <div class="attach-summary" id="datasheet-candidate-summary"></div>
+          <div class="attach-group">
+            <label>Choose one target part</label>
+            <div id="part-choice-list"></div>
+          </div>
+          <div class="attach-group">
+            <label for="datasheet-file-input">Datasheet PDF</label>
+            <input id="datasheet-file-input" type="file" accept="application/pdf,.pdf">
+          </div>
+          <div class="attach-error" id="datasheet-error" hidden></div>
+          <div class="detail-actions">
+            <button class="primary-button" id="attach-datasheet-button" type="button">Attach Datasheet</button>
+            <button id="cancel-datasheet-button" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare-modal" id="edit-modal" aria-label="Edit part row" hidden>
+      <div class="compare-panel">
+        <div class="compare-header">
+          <h2>Edit Part Row</h2>
+          <button id="close-edit-button" type="button">Close</button>
+        </div>
+        <div class="attach-form">
+          <div class="attach-group">
+            <label for="edit-part-number">Part Number</label>
+            <input id="edit-part-number" type="text">
+          </div>
+          <div class="attach-group">
+            <label for="edit-product-family">Product Family</label>
+            <input id="edit-product-family" type="text">
+          </div>
+          <div class="attach-group">
+            <label for="edit-package">Package</label>
+            <input id="edit-package" type="text">
+          </div>
+          <div class="attach-group">
+            <label for="edit-datasheet-status">Datasheet Status</label>
+            <input id="edit-datasheet-status" type="text">
+          </div>
+          <div class="attach-group">
+            <label for="edit-review-status">Review Status</label>
+            <input id="edit-review-status" type="text">
+          </div>
+          <div class="attach-group">
+            <label for="edit-voltage-rating">Voltage Rating (V)</label>
+            <input id="edit-voltage-rating" type="number" step="any">
+          </div>
+          <div class="attach-group">
+            <label for="edit-current-rating">Current Rating (A)</label>
+            <input id="edit-current-rating" type="number" step="any">
+          </div>
+          <div class="attach-group">
+            <label for="edit-rds-on">RDS(on) (mΩ)</label>
+            <input id="edit-rds-on" type="number" step="any">
+          </div>
+          <div class="attach-group">
+            <label for="edit-vce-sat">VCE(sat) (V)</label>
+            <input id="edit-vce-sat" type="number" step="any">
+          </div>
+          <div class="attach-error" id="edit-error" hidden></div>
+          <div class="detail-actions">
+            <button class="primary-button" id="save-edit-button" type="button">Save Changes</button>
+            <button id="cancel-edit-button" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Add Part: Step 1 Upload -->
+    <section class="compare-modal" id="add-part-modal" aria-label="Add Part via Datasheet" hidden>
+      <div class="compare-panel" style="max-width: 520px;">
+        <div class="compare-header">
+          <h2>Add Part via Datasheet</h2>
+          <button id="close-add-part-button" type="button">Close</button>
+        </div>
+        <div class="attach-form">
+          <p style="margin:0;color:var(--muted);font-size:13px;">Upload a datasheet PDF. Gemini will extract specs
+            automatically.</p>
+          <div class="attach-group">
+            <label for="add-part-number-input">Part Number <span style="color:#e11d48">*</span></label>
+            <input id="add-part-number-input" type="text" placeholder="e.g. STB50N65M5">
+          </div>
+          <div class="attach-group">
+            <label for="add-part-pdf-input">Datasheet PDF <span style="color:#e11d48">*</span></label>
+            <input id="add-part-pdf-input" type="file" accept="application/pdf,.pdf">
+          </div>
+          <div class="attach-error" id="add-part-error" hidden></div>
+          <div class="detail-actions">
+            <button class="primary-button" id="extract-part-button" type="button">Extract with Gemini</button>
+            <button id="cancel-add-part-button" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Add Part: Step 2 Review -->
+    <section class="compare-modal" id="review-part-modal" aria-label="Review extracted part" hidden>
+      <div class="compare-panel" style="max-width:820px;">
+        <div class="compare-header">
+          <h2>Review Extracted Part</h2>
+          <button id="close-review-part-button" type="button">Close</button>
+        </div>
+        <div class="attach-form">
+          <p style="margin:0;color:var(--muted);font-size:13px;">Review and correct the Gemini-extracted fields below,
+            then confirm to add.</p>
+          <div class="review-grid">
+            <div class="attach-group">
+              <label for="rp-part-number">Part Number</label>
+              <input id="rp-part-number" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-product-family">Product Family</label>
+              <input id="rp-product-family" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-component-group">Component Group</label>
+              <input id="rp-component-group" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-device-category">Device Type</label>
+              <input id="rp-device-category" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-voltage-rating">Voltage Rating (V)</label>
+              <input id="rp-voltage-rating" type="number" step="any">
+            </div>
+            <div class="attach-group">
+              <label for="rp-voltage-range">Voltage Range Text</label>
+              <input id="rp-voltage-range" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-current-rating">Current Rating (A)</label>
+              <input id="rp-current-rating" type="number" step="any">
+            </div>
+            <div class="attach-group">
+              <label for="rp-current-range">Current Range Text</label>
+              <input id="rp-current-range" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-rds-on">RDS(on) (mΩ)</label>
+              <input id="rp-rds-on" type="number" step="any">
+            </div>
+            <div class="attach-group">
+              <label for="rp-rds-range">RDS(on) Range Text</label>
+              <input id="rp-rds-range" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-vce-sat">VCE(sat) (V)</label>
+              <input id="rp-vce-sat" type="number" step="any">
+            </div>
+            <div class="attach-group">
+              <label for="rp-package">Package</label>
+              <input id="rp-package" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-gate-charge">Gate Charge (nC)</label>
+              <input id="rp-gate-charge" type="number" step="any">
+            </div>
+            <div class="attach-group">
+              <label for="rp-trr">Reverse Recovery (ns)</label>
+              <input id="rp-trr" type="number" step="any">
+            </div>
+            <div class="attach-group full-width">
+              <label for="rp-applications">Applications (comma-separated)</label>
+              <input id="rp-applications" type="text">
+            </div>
+            <div class="attach-group full-width">
+              <label for="rp-key-features">Key Features (comma-separated)</label>
+              <input id="rp-key-features" type="text">
+            </div>
+            <div class="attach-group">
+              <label for="rp-datasheet-status">Datasheet Status</label>
+              <input id="rp-datasheet-status" type="text" readonly style="background:#f8fafc;cursor:default;">
+            </div>
+            <div class="attach-group">
+              <label for="rp-datasheet-file">Datasheet File</label>
+              <input id="rp-datasheet-file" type="text" readonly style="background:#f8fafc;cursor:default;">
+            </div>
+            <div class="attach-group full-width">
+              <label>Source Pages (read-only)</label>
+              <div class="evidence-box" id="rp-source-pages"></div>
+            </div>
+            <div class="attach-group full-width">
+              <label>Extraction Evidence (read-only)</label>
+              <div class="evidence-box" id="rp-evidence-text"></div>
+            </div>
+          </div>
+          <div class="attach-error" id="review-part-error" hidden></div>
+          <div class="detail-actions" style="margin-top:16px;">
+            <button class="primary-button" id="confirm-add-part-button" type="button">✓ Confirm Add Part</button>
+            <button id="cancel-review-part-button" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ─── Device Finder Chatbot ─────────────────────────────────────── -->
+    <section class="finder-section" aria-label="Device Finder Chatbot">
+      <div class="finder-header">
+        <h2>🔍 Device Finder</h2>
+        <span class="finder-badge">Gemini · Prototype</span>
+      </div>
+
+      <div class="finder-layout">
+        <!-- Chat window -->
+        <div class="finder-chat">
+          <div class="finder-messages" id="finder-messages">
+            <div class="finder-msg finder-msg-bot">
+              <div class="finder-bubble finder-bubble-bot">
+                Hi! Describe the device you're looking for and I'll search the ST dataset.
+                <br><br>
+                <em style="font-size:12px;opacity:0.75;">Example: "Find 650V or higher SiC MOSFETs with low RDS(on), sort by RDS(on) ascending."</em>
+              </div>
+            </div>
+          </div>
+          <div class="finder-input-row">
+            <input
+              id="finder-query-input"
+              type="text"
+              placeholder="Describe what you need… e.g. 650 V SiC MOSFET, low RDS(on)"
+              autocomplete="off"
+            >
+            <button class="finder-send-btn" id="finder-send-btn" type="button">Send</button>
+          </div>
+        </div>
+
+        <!-- Sidebar: example queries -->
+        <div class="finder-hint">
+          <h3>Try an example</h3>
+          <div class="finder-examples" id="finder-examples">
+            <button class="finder-example-btn" type="button">Find 650 V or higher SiC MOSFETs with low RDS(on), sorted by RDS(on) ascending</button>
+            <button class="finder-example-btn" type="button">Show 1200 V IGBTs for motor drive applications</button>
+            <button class="finder-example-btn" type="button">High voltage MOSFET, at least 600 V, current ≥ 5 A</button>
+            <button class="finder-example-btn" type="button">SiC gate drivers with galvanic isolation</button>
+            <button class="finder-example-btn" type="button">Devices that already have a datasheet attached</button>
+            <button class="finder-example-btn" type="button">Intelligent power modules for home appliances</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const DATA_URL = 'data/processed/switching_devices/st_all_candidates.json';
+      const PART_SPECS_URL = 'data/processed/switching_devices/st_part_specs.json';
+      const COLUMNS_URL = 'data/processed/switching_devices/dashboard_columns.json';
+
+      let columns = [];
+      let items = [];
+      let selectedItemId = null;
+      let sortField = 'component_group';
+      let sortDirection = 'asc';
+      let partItemCounter = 0;
+      let addPartCounter = 0;
+      const selectedCompareIds = new Set();
+
+      const mainColumns = [
+        { label: '', field: '_compare', sortable: false },
+        { label: 'Data Level', field: 'data_level', sortable: true },
+        { label: 'Component Group', field: 'component_group' },
+        { label: 'Device Type', field: 'device_category' },
+        { label: 'Product Family', field: 'product_family' },
+        { label: 'Part Number', field: 'part_number' },
+        { label: 'Voltage', field: 'voltage_range_text' },
+        { label: 'Current', field: 'current_range_text' },
+        { label: 'Package', field: 'package' },
+        { label: 'Datasheet', field: 'datasheet_status' }
+      ];
+
+      const compareFields = [
+        ['company', 'Company'],
+        ['component_group', 'Component Group'],
+        ['device_category', 'Device Type'],
+        ['product_family', 'Product Family'],
+        ['part_number', 'Part Number'],
+        ['voltage_range_text', 'Voltage Range'],
+        ['current_range_text', 'Current Range'],
+        ['rds_on_range_text', 'RDS(on)'],
+        ['vce_sat_v', 'VCE(sat)'],
+        ['electrical_ratings.voltage_rating_v', 'Voltage Rating (V)'],
+        ['electrical_ratings.current_rating_a', 'Current Rating (A)'],
+        ['electrical_ratings.rds_on_mohm', 'RDS(on) (mΩ)'],
+        ['electrical_ratings.vce_sat_v', 'VCE(sat) (V)'],
+        ['electrical_ratings.power_rating_w', 'Power Rating (W)'],
+        ['switching_characteristics.total_gate_charge_nc', 'Total Gate Charge (nC)'],
+        ['switching_characteristics.reverse_recovery_charge_nc', 'Reverse Recovery Charge (nC)'],
+        ['switching_characteristics.turn_on_energy_uj', 'Turn-on Energy (µJ)'],
+        ['switching_characteristics.turn_off_energy_uj', 'Turn-off Energy (µJ)'],
+        ['switching_characteristics.rise_time_ns', 'Rise Time (ns)'],
+        ['switching_characteristics.fall_time_ns', 'Fall Time (ns)'],
+        ['thermal_package.junction_temp_max_c', 'Max Junction Temp (°C)'],
+        ['thermal_package.thermal_resistance_jc_c_per_w', 'RthJC (°C/W)'],
+        ['thermal_package.thermal_resistance_ja_c_per_w', 'RthJA (°C/W)'],
+        ['gate_drive.recommended_gate_voltage_v', 'Recommended Gate Voltage'],
+        ['gate_drive.gate_threshold_voltage_v', 'Gate Threshold Voltage (V)'],
+        ['gate_drive.max_gate_voltage_v', 'Max Gate Voltage'],
+        ['package', 'Package'],
+        ['applications', 'Applications'],
+        ['key_features', 'Key Features'],
+        ['datasheet_status', 'Datasheet Status'],
+        ['datasheet_file_name', 'Datasheet File'],
+        ['source_page', 'Source Page'],
+        ['source.source_pages', 'Datasheet Source Pages'],
+        ['source.evidence_text', 'Datasheet Evidence']
+      ];
+
+      const filters = {
+        search: document.getElementById('search-input'),
+        level: document.getElementById('level-filter'),
+        componentGroup: document.getElementById('component-filter'),
+        deviceType: document.getElementById('device-filter'),
+        datasheetStatus: document.getElementById('datasheet-filter'),
+        reviewStatus: document.getElementById('review-filter')
+      };
+
+      const table = document.getElementById('data-table');
+      const tableHead = document.getElementById('table-head');
+      const tableBody = document.getElementById('table-body');
+      const totalCount = document.getElementById('total-count');
+      const discreteCount = document.getElementById('discrete-count');
+      const gateDriverCount = document.getElementById('gate-driver-count');
+      const ipmCount = document.getElementById('ipm-count');
+      const powerModuleCount = document.getElementById('power-module-count');
+      const resultCount = document.getElementById('result-count');
+      const selectionCount = document.getElementById('selection-count');
+      const compareButton = document.getElementById('compare-button');
+      const clearSelectionButton = document.getElementById('clear-selection-button');
+      const editSelectedButton = document.getElementById('edit-selected-button');
+      const deleteSelectedButton = document.getElementById('delete-selected-button');
+      const loadingMessage = document.getElementById('loading-message');
+      const errorMessage = document.getElementById('error-message');
+      const emptyState = document.getElementById('empty-state');
+      const detailEmpty = document.getElementById('detail-empty');
+      const detailContent = document.getElementById('detail-content');
+      const detailGrid = document.getElementById('detail-grid');
+      const detailMessage = document.getElementById('detail-message');
+      const addDatasheetButton = document.getElementById('add-datasheet-button');
+      const editDetailButton = document.getElementById('edit-detail-button');
+      const detailEditForm = document.getElementById('detail-edit-form');
+      const saveInlineEditButton = document.getElementById('save-inline-edit-button');
+      const cancelInlineEditButton = document.getElementById('cancel-inline-edit-button');
+      const compareModal = document.getElementById('compare-modal');
+      const compareBody = document.getElementById('compare-body');
+      const closeCompareButton = document.getElementById('close-compare-button');
+      const addPartButton = document.getElementById('add-part-button');
+      const addPartModal = document.getElementById('add-part-modal');
+      const closeAddPartButton = document.getElementById('close-add-part-button');
+      const cancelAddPartButton = document.getElementById('cancel-add-part-button');
+      const extractPartButton = document.getElementById('extract-part-button');
+      const addPartNumberInput = document.getElementById('add-part-number-input');
+      const addPartPdfInput = document.getElementById('add-part-pdf-input');
+      const addPartError = document.getElementById('add-part-error');
+      const reviewPartModal = document.getElementById('review-part-modal');
+      const closeReviewPartButton = document.getElementById('close-review-part-button');
+      const cancelReviewPartButton = document.getElementById('cancel-review-part-button');
+      const confirmAddPartButton = document.getElementById('confirm-add-part-button');
+      const reviewPartError = document.getElementById('review-part-error');
+
+      const detailFields = [
+        ['data_level', 'Data Level'],
+        ['company', 'Company'],
+        ['component_group', 'Component Group'],
+        ['device_category', 'Device Type'],
+        ['product_family', 'Product Family'],
+        ['part_number', 'Part Number'],
+        ['voltage_range_text', 'Voltage Range'],
+        ['current_range_text', 'Current Range'],
+        ['rds_on_range_text', 'RDS(on)'],
+        ['vce_sat_v', 'VCE(sat)'],
+        ['electrical_ratings.voltage_rating_v', 'Voltage Rating (V)'],
+        ['electrical_ratings.current_rating_a', 'Current Rating (A)'],
+        ['electrical_ratings.rds_on_mohm', 'RDS(on) (mΩ)'],
+        ['electrical_ratings.vce_sat_v', 'VCE(sat) (V)'],
+        ['electrical_ratings.power_rating_w', 'Power Rating (W)'],
+        ['switching_characteristics.total_gate_charge_nc', 'Total Gate Charge (nC)'],
+        ['switching_characteristics.reverse_recovery_charge_nc', 'Reverse Recovery Charge (nC)'],
+        ['switching_characteristics.turn_on_energy_uj', 'Turn-on Energy (µJ)'],
+        ['switching_characteristics.turn_off_energy_uj', 'Turn-off Energy (µJ)'],
+        ['switching_characteristics.rise_time_ns', 'Rise Time (ns)'],
+        ['switching_characteristics.fall_time_ns', 'Fall Time (ns)'],
+        ['thermal_package.junction_temp_max_c', 'Max Junction Temp (°C)'],
+        ['thermal_package.thermal_resistance_jc_c_per_w', 'RthJC (°C/W)'],
+        ['thermal_package.thermal_resistance_ja_c_per_w', 'RthJA (°C/W)'],
+        ['gate_drive.recommended_gate_voltage_v', 'Recommended Gate Voltage'],
+        ['gate_drive.gate_threshold_voltage_v', 'Gate Threshold Voltage (V)'],
+        ['gate_drive.max_gate_voltage_v', 'Max Gate Voltage'],
+        ['package', 'Package'],
+        ['applications', 'Applications'],
+        ['key_features', 'Key Features'],
+        ['evidence_text', 'Evidence'],
+        ['source_document', 'Source Document'],
+        ['source_page', 'Source Page'],
+        ['datasheet_file_name', 'Datasheet File'],
+        ['source.source_pages', 'Datasheet Source Pages'],
+        ['source.evidence_text', 'Datasheet Evidence'],
+        ['spec_source', 'Spec Source'],
+        ['datasheet_status', 'Datasheet Status'],
+        ['review_status', 'Review Status']
+      ];
+      const datasheetModal = document.getElementById('datasheet-modal');
+      const closeDatasheetButton = document.getElementById('close-datasheet-button');
+      const cancelDatasheetButton = document.getElementById('cancel-datasheet-button');
+      const attachDatasheetButton = document.getElementById('attach-datasheet-button');
+      const datasheetCandidateSummary = document.getElementById('datasheet-candidate-summary');
+      const partChoiceList = document.getElementById('part-choice-list');
+      const datasheetFileInput = document.getElementById('datasheet-file-input');
+      const datasheetError = document.getElementById('datasheet-error');
+      const editModal = document.getElementById('edit-modal');
+      const closeEditButton = document.getElementById('close-edit-button');
+      const cancelEditButton = document.getElementById('cancel-edit-button');
+      const saveEditButton = document.getElementById('save-edit-button');
+      const editError = document.getElementById('edit-error');
+      const editPartNumber = document.getElementById('edit-part-number');
+      const editProductFamily = document.getElementById('edit-product-family');
+      const editPackage = document.getElementById('edit-package');
+      const editDatasheetStatus = document.getElementById('edit-datasheet-status');
+      const editReviewStatus = document.getElementById('edit-review-status');
+      const editVoltageRating = document.getElementById('edit-voltage-rating');
+      const editCurrentRating = document.getElementById('edit-current-rating');
+      const editRdsOn = document.getElementById('edit-rds-on');
+      const editVceSat = document.getElementById('edit-vce-sat');
+
+      function textValue(value) {
+        if (Array.isArray(value)) return value.join(', ');
+        if (value === null || value === undefined || value === '') return '-';
+        return String(value);
+      }
+
+      function getFieldValue(item, field) {
+        if (!field.includes('.')) return item[field];
+        return field.split('.').reduce((value, key) => {
+          if (value === null || value === undefined) return undefined;
+          return value[key];
+        }, item);
+      }
+
+      function displayValue(item, field) {
+        if (field === 'data_level') return item.data_level === 'part' ? 'Part' : 'Group';
+        if (field === 'datasheet_status' && item.data_level === 'group') {
+          if (hasReadyPartChildren(item)) return 'Datasheet added to child part';
+          if (hasPartChildren(item)) return 'partial';
+        }
+        if (field === 'voltage_range_text' && !item[field] && item.electrical_ratings?.voltage_rating_v !== null && item.electrical_ratings?.voltage_rating_v !== undefined) {
+          return `${item.electrical_ratings.voltage_rating_v} V`;
+        }
+        if (field === 'current_range_text' && !item[field] && item.electrical_ratings?.current_rating_a !== null && item.electrical_ratings?.current_rating_a !== undefined) {
+          return `${item.electrical_ratings.current_rating_a} A`;
+        }
+        if (field === 'rds_on_range_text' && !item[field] && item.electrical_ratings?.rds_on_mohm !== null && item.electrical_ratings?.rds_on_mohm !== undefined) {
+          return `${item.electrical_ratings.rds_on_mohm} mΩ`;
+        }
+        if (field === 'vce_sat_v' && !item[field] && item.electrical_ratings?.vce_sat_v !== null && item.electrical_ratings?.vce_sat_v !== undefined) {
+          return `${item.electrical_ratings.vce_sat_v} V`;
+        }
+        if (field === 'package' && !item[field] && item.thermal_package?.package) {
+          return item.thermal_package.package;
+        }
+        return textValue(getFieldValue(item, field));
+      }
+
+      function compareTextValue(value, isPart = false) {
+        const placeholder = isPart ? '-' : 'Need datasheet';
+        if (Array.isArray(value)) return value.length ? value : placeholder;
+        if (value === null || value === undefined || value === '') return placeholder;
+        return String(value);
+      }
+
+      function optionLabel(value) {
+        return value === '' ? 'All' : String(value);
+      }
+
+      function uniqueValues(field) {
+        return [...new Set(items.map(item => displayValue(item, field)).filter(value => value !== null && value !== undefined && value !== '' && value !== '-'))]
+          .sort((a, b) => String(a).localeCompare(String(b)));
+      }
+
+      function fillSelect(select, values, selectedValue = select.value) {
+        select.innerHTML = '';
+        ['', ...values].forEach(value => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = optionLabel(value);
+          select.appendChild(option);
+        });
+        select.value = values.includes(selectedValue) ? selectedValue : '';
+      }
+
+      function refreshFilterOptions() {
+        fillSelect(filters.componentGroup, uniqueValues('component_group'));
+        fillSelect(filters.deviceType, uniqueValues('device_category'));
+        fillSelect(filters.datasheetStatus, uniqueValues('datasheet_status'));
+        fillSelect(filters.reviewStatus, uniqueValues('review_status'));
+      }
+
+      function setFiltersDisabled(disabled) {
+        Object.values(filters).forEach(control => {
+          control.disabled = disabled;
+        });
+      }
+
+      function renderHeaders() {
+        tableHead.innerHTML = '';
+        mainColumns.forEach(column => {
+          const th = document.createElement('th');
+          if (column.field === '_compare') {
+            th.className = 'select-column';
+            const headerCheckbox = document.createElement('input');
+            headerCheckbox.type = 'checkbox';
+            headerCheckbox.id = 'select-all-checkbox';
+            headerCheckbox.setAttribute('aria-label', 'Select all visible rows');
+            headerCheckbox.addEventListener('change', event => {
+              const isChecked = event.target.checked;
+              const visibleIds = Array.from(tableBody.querySelectorAll('tr[data-item-id]')).map(tr => tr.dataset.itemId);
+
+              if (isChecked) {
+                // Note: We remove the 4 item constraint during Select All to fulfill the user request
+                // "select all currently visible rows". 
+                visibleIds.forEach(id => selectedCompareIds.add(id));
+              } else {
+                visibleIds.forEach(id => selectedCompareIds.delete(id));
+              }
+              renderRows(filteredItems()); // Re-render to update checkboxes
+              renderCompareControls();
+            });
+            th.appendChild(headerCheckbox);
+            tableHead.appendChild(th);
+            return;
+          }
+
+          const button = document.createElement('button');
+          const sortMark = document.createElement('span');
+          button.type = 'button';
+          button.dataset.sortField = column.field;
+          button.textContent = column.label;
+          sortMark.className = 'sort-mark';
+          sortMark.textContent = column.field === sortField ? (sortDirection === 'asc' ? '▲' : '▼') : '';
+          button.appendChild(sortMark);
+          th.appendChild(button);
+          tableHead.appendChild(th);
+        });
+      }
+
+      function countByGroup(currentItems) {
+        return currentItems.reduce((acc, item) => {
+          const group = item.component_group || 'Unknown';
+          acc[group] = (acc[group] || 0) + 1;
+          return acc;
+        }, {});
+      }
+
+      function renderSummary(currentItems) {
+        const counts = countByGroup(currentItems);
+        totalCount.textContent = currentItems.length;
+        discreteCount.textContent = counts.discrete || 0;
+        gateDriverCount.textContent = counts.gate_driver || 0;
+        ipmCount.textContent = counts.ipm || 0;
+        powerModuleCount.textContent = counts.power_module || 0;
+      }
+
+      function renderRows(currentItems) {
+        tableBody.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        currentItems.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.dataset.itemId = item._dashboardId;
+          tr.tabIndex = 0;
+          tr.className = item._dashboardId === selectedItemId ? 'selected' : '';
+          tr.setAttribute('aria-selected', item._dashboardId === selectedItemId ? 'true' : 'false');
+          mainColumns.forEach(column => {
+            const td = document.createElement('td');
+            if (column.field === '_compare') {
+              const checkbox = document.createElement('input');
+              checkbox.type = 'checkbox';
+              checkbox.checked = selectedCompareIds.has(item._dashboardId);
+              checkbox.setAttribute('aria-label', `Compare ${textValue(item.part_number)}`);
+              checkbox.addEventListener('click', event => {
+                event.stopPropagation();
+              });
+              checkbox.addEventListener('change', event => {
+                toggleCompareItem(item._dashboardId, event.target.checked);
+                updateSelectAllCheckboxState();
+              });
+              td.className = 'select-column';
+              td.appendChild(checkbox);
+            } else if (column.field === 'data_level') {
+              const label = document.createElement('span');
+              label.className = `row-label ${item.data_level === 'part' ? 'part' : 'group'}`;
+              label.textContent = displayValue(item, column.field);
+              td.appendChild(label);
+            } else if (column.field === 'datasheet_status' && item.data_level === 'group' && hasReadyPartChildren(item)) {
+              td.textContent = 'Datasheet added to child part';
+              td.style.color = 'var(--muted)';
+              td.style.fontStyle = 'italic';
+            } else {
+              td.textContent = displayValue(item, column.field);
+            }
+            tr.appendChild(td);
+          });
+          fragment.appendChild(tr);
+        });
+
+        tableBody.appendChild(fragment);
+        emptyState.hidden = currentItems.length > 0;
+        updateSelectAllCheckboxState();
+      }
+
+      function updateSelectAllCheckboxState() {
+        const headerCheckbox = document.getElementById('select-all-checkbox');
+        if (!headerCheckbox) return;
+
+        const visibleIds = Array.from(tableBody.querySelectorAll('tr[data-item-id]')).map(tr => tr.dataset.itemId);
+        if (visibleIds.length === 0) {
+          headerCheckbox.checked = false;
+          headerCheckbox.indeterminate = false;
+          headerCheckbox.disabled = true;
+          return;
+        }
+
+        headerCheckbox.disabled = false;
+        const selectedVisibleCount = visibleIds.filter(id => selectedCompareIds.has(id)).length;
+
+        if (selectedVisibleCount === 0) {
+          headerCheckbox.checked = false;
+          headerCheckbox.indeterminate = false;
+        } else if (selectedVisibleCount === visibleIds.length) {
+          headerCheckbox.checked = true;
+          headerCheckbox.indeterminate = false;
+        } else {
+          headerCheckbox.checked = false;
+          headerCheckbox.indeterminate = true;
+        }
+      }
+
+      function renderCompareControls() {
+        const count = selectedCompareIds.size;
+        const selectedPartCount = compareItems().filter(item => item.data_level === 'part' && item.part_spec_id).length;
+        selectionCount.textContent = `${count} selected`;
+        compareButton.disabled = count < 2;
+        clearSelectionButton.disabled = count === 0;
+        deleteSelectedButton.disabled = selectedPartCount === 0;
+        editSelectedButton.disabled = !(count === 1 && selectedPartCount === 1);
+      }
+
+      function selectedItem() {
+        return items.find(item => item._dashboardId === selectedItemId);
+      }
+
+      function hasPartChildren(parentItem) {
+        return items.some(item => item.data_level === 'part' && item.parent_id === parentItem.id);
+      }
+
+      function hasReadyPartChildren(parentItem) {
+        return items.some(item =>
+          item.data_level === 'part' &&
+          item.parent_id === parentItem.id &&
+          ['ready', 'uploaded'].includes(String(item.datasheet_status).toLowerCase())
+        );
+      }
+
+      function renderDetail() {
+        const item = selectedItem();
+        detailMessage.hidden = true;
+        detailMessage.textContent = '';
+        detailGrid.innerHTML = '';
+        if (detailEditForm) detailEditForm.hidden = true;
+
+        if (!item) {
+          detailEmpty.hidden = false;
+          detailContent.hidden = true;
+          return;
+        }
+
+        detailEmpty.hidden = true;
+        detailContent.hidden = false;
+
+        detailFields.forEach(([field, label]) => {
+          const row = document.createElement('div');
+          row.className = 'detail-row';
+
+          const labelEl = document.createElement('div');
+          labelEl.className = 'detail-label';
+          labelEl.textContent = label;
+
+          const valueEl = document.createElement('div');
+          valueEl.className = 'detail-value';
+          valueEl.textContent = displayValue(item, field);
+
+          row.append(labelEl, valueEl);
+          detailGrid.appendChild(row);
+        });
+
+        if (item.data_level === 'part') {
+          addDatasheetButton.disabled = true;
+        } else {
+          if (hasReadyPartChildren(item)) {
+            addDatasheetButton.disabled = true;
+            detailMessage.hidden = false;
+            detailMessage.textContent = 'Datasheet added to child part. Cannot attach directly to this group.';
+          } else {
+            addDatasheetButton.disabled = false;
+          }
+        }
+
+        editDetailButton.disabled = false;
+      }
+
+      function selectItem(itemId) {
+        selectedItemId = itemId;
+        render();
+        renderDetail();
+      }
+
+      function filteredItems() {
+        const search = filters.search.value.trim().toLowerCase();
+        const dataLevel = filters.level.value;
+        const componentGroup = filters.componentGroup.value;
+        const deviceType = filters.deviceType.value;
+        const datasheetStatus = filters.datasheetStatus.value;
+        const reviewStatus = filters.reviewStatus.value;
+
+        return items.filter(item => {
+          const partNumber = String(item.part_number || '').toLowerCase();
+          const productFamily = String(item.product_family || '').toLowerCase();
+
+          return (!search || partNumber.includes(search) || productFamily.includes(search)) &&
+            (!dataLevel || item.data_level === dataLevel) &&
+            (!componentGroup || item.component_group === componentGroup) &&
+            (!deviceType || item.device_category === deviceType) &&
+            (!datasheetStatus || displayValue(item, 'datasheet_status') === datasheetStatus) &&
+            (!reviewStatus || item.review_status === reviewStatus);
+        });
+      }
+
+      function openInlineEdit() {
+        const item = selectedItem();
+        if (!item) return;
+        document.getElementById('inline-edit-display-name').value = item.display_name || '';
+        document.getElementById('inline-edit-product-family').value = item.product_family || '';
+        document.getElementById('inline-edit-part-number').value = item.part_number || '';
+        document.getElementById('inline-edit-voltage-range').value = item.voltage_range_text || '';
+        document.getElementById('inline-edit-current-range').value = item.current_range_text || '';
+        document.getElementById('inline-edit-rds-on-range').value = item.rds_on_range_text || '';
+        document.getElementById('inline-edit-vce-sat').value = item.vce_sat_v || '';
+        document.getElementById('inline-edit-package').value = item.package || '';
+        document.getElementById('inline-edit-applications').value = (item.applications || []).join(', ');
+        document.getElementById('inline-edit-key-features').value = (item.key_features || []).join(', ');
+        document.getElementById('inline-edit-datasheet-status').value = item.datasheet_status || '';
+
+        detailContent.hidden = true;
+        detailEditForm.hidden = false;
+      }
+
+      function closeInlineEdit() {
+        detailEditForm.hidden = true;
+        if (selectedItem()) {
+          detailContent.hidden = false;
+        } else {
+          detailEmpty.hidden = false;
+        }
+      }
+
+      function saveInlineEdit() {
+        const item = selectedItem();
+        if (!item) return;
+
+        item.display_name = document.getElementById('inline-edit-display-name').value.trim();
+        item.product_family = document.getElementById('inline-edit-product-family').value.trim();
+        item.part_number = document.getElementById('inline-edit-part-number').value.trim();
+        item.voltage_range_text = document.getElementById('inline-edit-voltage-range').value.trim();
+        item.current_range_text = document.getElementById('inline-edit-current-range').value.trim();
+        item.rds_on_range_text = document.getElementById('inline-edit-rds-on-range').value.trim();
+
+        const vceSatRaw = document.getElementById('inline-edit-vce-sat').value;
+        item.vce_sat_v = vceSatRaw !== '' ? Number(vceSatRaw) : null;
+
+        item.package = document.getElementById('inline-edit-package').value.trim();
+
+        const appsStr = document.getElementById('inline-edit-applications').value;
+        item.applications = appsStr.split(',').map(s => s.trim()).filter(Boolean);
+
+        const featsStr = document.getElementById('inline-edit-key-features').value;
+        item.key_features = featsStr.split(',').map(s => s.trim()).filter(Boolean);
+
+        item.datasheet_status = document.getElementById('inline-edit-datasheet-status').value.trim();
+
+        closeInlineEdit();
+        render();
+        renderDetail();
+      }
+
+      function sortedItems(currentItems) {
+        return [...currentItems].sort((a, b) => {
+          const aValue = displayValue(a, sortField).toLowerCase();
+          const bValue = displayValue(b, sortField).toLowerCase();
+          const comparison = aValue.localeCompare(bValue, undefined, { numeric: true, sensitivity: 'base' });
+          return sortDirection === 'asc' ? comparison : -comparison;
+        });
+      }
+
+      function render() {
+        const currentItems = sortedItems(filteredItems());
+        resultCount.textContent = currentItems.length;
+        renderSummary(currentItems);
+        renderHeaders();
+        renderRows(currentItems);
+        renderCompareControls();
+      }
+
+      function sortBy(field) {
+        if (sortField === field) {
+          sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+          sortField = field;
+          sortDirection = 'asc';
+        }
+        render();
+      }
+
+      function compareItems() {
+        return [...selectedCompareIds]
+          .map(id => items.find(item => item._dashboardId === id))
+          .filter(Boolean);
+      }
+
+      function toggleCompareItem(itemId, checked) {
+        if (checked && selectedCompareIds.size >= 4 && !selectedCompareIds.has(itemId)) {
+          return;
+        }
+
+        if (checked) {
+          selectedCompareIds.add(itemId);
+        } else {
+          selectedCompareIds.delete(itemId);
+        }
+        render();
+      }
+
+      function clearCompareSelection() {
+        selectedCompareIds.clear();
+        compareModal.hidden = true;
+        render();
+      }
+
+      function appendCompareValue(cell, value, item) {
+        const isPart = item && item.data_level === 'part';
+        if (Array.isArray(value) && value.length) {
+          const list = document.createElement('ul');
+          list.className = 'compare-list';
+          value.forEach(entry => {
+            const li = document.createElement('li');
+            li.textContent = String(entry);
+            list.appendChild(li);
+          });
+          cell.appendChild(list);
+          return;
+        }
+        cell.textContent = compareTextValue(value, isPart);
+      }
+
+      function numericValue(item, field) {
+        const value = getFieldValue(item, field);
+        if (typeof value === 'number' && Number.isFinite(value)) return value;
+        if (typeof value === 'string' && value.trim() !== '') {
+          const parsed = Number(value.replace(/[^\d.+-]/g, ''));
+          return Number.isFinite(parsed) ? parsed : null;
+        }
+        return null;
+      }
+
+      function voltageRating(item) {
+        return numericValue(item, 'electrical_ratings.voltage_rating_v') ?? numericValue(item, 'voltage_rating_v');
+      }
+
+      function currentRating(item) {
+        return numericValue(item, 'electrical_ratings.current_rating_a') ?? numericValue(item, 'current_rating_a');
+      }
+
+      function rdsOn(item) {
+        return numericValue(item, 'electrical_ratings.rds_on_mohm') ?? numericValue(item, 'rds_on_mohm');
+      }
+
+      function vceSat(item) {
+        return numericValue(item, 'electrical_ratings.vce_sat_v') ?? numericValue(item, 'vce_sat_v');
+      }
+
+      function isIgbt(item) {
+        return String(item.device_category || '').toLowerCase().includes('igbt');
+      }
+
+      function usesRdsOn(item) {
+        const category = String(item.device_category || '').toLowerCase();
+        return category.includes('mosfet') || category.includes('sic') || category.includes('gan');
+      }
+
+      function currentRatingPoints(selectedItems) {
+        return selectedItems
+          .map((item, index) => {
+            const current = currentRating(item);
+            if (current === null) return null;
+            return {
+              item,
+              label: textValue(item.display_name || item.part_number),
+              value: current,
+              color: index % 2 ? '#2563eb' : '#0f766e'
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function conductionRdsOnPoints(selectedItems) {
+        return selectedItems
+          .map((item, index) => {
+            if (!usesRdsOn(item)) return null;
+            const value = rdsOn(item);
+            if (value === null) return null;
+            return {
+              item,
+              label: textValue(item.display_name || item.part_number),
+              value: value,
+              color: '#d97706',
+              group: 'RDS(on) mΩ'
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function conductionVceSatPoints(selectedItems) {
+        return selectedItems
+          .map((item, index) => {
+            if (!isIgbt(item)) return null;
+            const value = vceSat(item);
+            if (value === null) return null;
+            return {
+              item,
+              label: textValue(item.display_name || item.part_number),
+              value: value,
+              color: '#059669',
+              group: 'VCE(sat) V'
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function createBarSvg(dataPoints, yAxisLabel, width = 520, height = 240) {
+        const margin = { left: 55, right: 10, top: 15, bottom: 30 };
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.classList.add('chart-svg');
+        svg.style.minHeight = 'auto';
+
+        const addText = (text, x, y, anchor = 'middle', size = '11', transform = null) => {
+          const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          el.setAttribute('x', x);
+          el.setAttribute('y', y);
+          el.setAttribute('text-anchor', anchor);
+          el.setAttribute('font-size', size);
+          el.setAttribute('fill', '#667085');
+          if (transform) el.setAttribute('transform', transform);
+
+          let display = String(text);
+          if (!transform && display.length > 20) display = display.substring(0, 18) + '...';
+          el.textContent = display;
+          svg.appendChild(el);
+        };
+
+        const addLine = (x1, y1, x2, y2) => {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', x1);
+          line.setAttribute('y1', y1);
+          line.setAttribute('x2', x2);
+          line.setAttribute('y2', y2);
+          line.setAttribute('stroke', '#d9dee7');
+          svg.appendChild(line);
+        };
+
+        const plotWidth = width - margin.left - margin.right;
+        const plotHeight = height - margin.top - margin.bottom;
+
+        addLine(margin.left, margin.top, margin.left, margin.top + plotHeight);
+        addLine(margin.left, margin.top + plotHeight, margin.left + plotWidth, margin.top + plotHeight);
+
+        if (yAxisLabel) {
+          const labelX = 16;
+          const labelY = margin.top + plotHeight / 2;
+          addText(yAxisLabel, labelX, labelY, 'middle', '12', `rotate(-90 ${labelX} ${labelY})`);
+        }
+
+        const yMax = Math.max(...dataPoints.map(d => d.value)) * 1.1 || 1;
+        const scaleY = value => margin.top + plotHeight - (value / yMax) * plotHeight;
+
+        addText('0', margin.left - 8, margin.top + plotHeight, 'end');
+        addText(String(Number(yMax.toPrecision(3))), margin.left - 8, margin.top + 8, 'end');
+        addText(String(Number((yMax / 2).toPrecision(3))), margin.left - 8, margin.top + plotHeight / 2 + 4, 'end');
+
+        const barWidth = Math.min(40, (plotWidth / dataPoints.length) * 0.6);
+        const spacing = plotWidth / dataPoints.length;
+
+        dataPoints.forEach((point, index) => {
+          const xCenter = margin.left + (index + 0.5) * spacing;
+          const barHeight = (point.value / yMax) * plotHeight;
+          const yTop = margin.top + plotHeight - barHeight;
+
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', xCenter - barWidth / 2);
+          rect.setAttribute('y', yTop);
+          rect.setAttribute('width', barWidth);
+          rect.setAttribute('height', Math.max(1, barHeight));
+          rect.setAttribute('fill', point.color || '#0f766e');
+          rect.setAttribute('rx', '2');
+
+          const titleEl = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+          titleEl.textContent = `${point.label}\nValue: ${point.value}\n${point.group || ''}`;
+          rect.appendChild(titleEl);
+          svg.appendChild(rect);
+
+          addText(point.label, xCenter, height - 12, 'middle', '11');
+        });
+
+        return svg;
+      }
+
+      function renderBarChartCard(title, dataPoints, yLabel) {
+        const card = document.createElement('section');
+        card.className = 'chart-card';
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        card.appendChild(heading);
+
+        if (!dataPoints.length) {
+          const p = document.createElement('p');
+          p.className = 'chart-note';
+          p.textContent = 'Need datasheet values to plot selected items';
+          card.appendChild(p);
+          return card;
+        }
+
+        card.appendChild(createBarSvg(dataPoints, yLabel, 520, 260));
+
+        const note = document.createElement('p');
+        note.className = 'chart-note';
+        note.textContent = `${dataPoints.length} selected item(s) plotted. Hover bars for details.`;
+        card.appendChild(note);
+
+        return card;
+      }
+
+      function renderConductionChartCard(title, rdsOnPts, vceSatPts) {
+        const card = document.createElement('section');
+        card.className = 'chart-card';
+        const heading = document.createElement('h3');
+
+        const isMixed = rdsOnPts.length > 0 && vceSatPts.length > 0;
+
+        if (!isMixed) {
+          if (rdsOnPts.length > 0) heading.textContent = 'Conduction Metric: RDS(on)';
+          else if (vceSatPts.length > 0) heading.textContent = 'Conduction Metric: VCE(sat)';
+          else heading.textContent = title;
+        } else {
+          heading.textContent = title;
+        }
+        card.appendChild(heading);
+
+        if (!rdsOnPts.length && !vceSatPts.length) {
+          const p = document.createElement('p');
+          p.className = 'chart-note';
+          p.textContent = 'Need datasheet values to plot selected items';
+          card.appendChild(p);
+          return card;
+        }
+
+        if (!isMixed) {
+          const pts = rdsOnPts.length ? rdsOnPts : vceSatPts;
+          const yLab = rdsOnPts.length ? 'RDS(on) (mΩ)' : 'VCE(sat) (V)';
+          card.appendChild(createBarSvg(pts, yLab, 520, 260));
+        } else {
+          const container = document.createElement('div');
+          container.style.display = 'flex';
+          container.style.flexDirection = 'column';
+          container.style.gap = '8px';
+
+          const sub1 = document.createElement('div');
+          const subH1 = document.createElement('h4');
+          subH1.textContent = 'RDS(on) (mΩ)';
+          subH1.style.margin = '0 0 2px';
+          subH1.style.fontSize = '12px';
+          subH1.style.color = '#344054';
+          sub1.appendChild(subH1);
+          sub1.appendChild(createBarSvg(rdsOnPts, null, 520, 115));
+          container.appendChild(sub1);
+
+          const sub2 = document.createElement('div');
+          const subH2 = document.createElement('h4');
+          subH2.textContent = 'VCE(sat) (V)';
+          subH2.style.margin = '0 0 2px';
+          subH2.style.fontSize = '12px';
+          subH2.style.color = '#344054';
+          sub2.appendChild(subH2);
+          sub2.appendChild(createBarSvg(vceSatPts, null, 520, 115));
+          container.appendChild(sub2);
+
+          card.appendChild(container);
+        }
+
+        const note = document.createElement('p');
+        note.className = 'chart-note';
+        note.textContent = `${rdsOnPts.length + vceSatPts.length} selected item(s) plotted. Hover bars for details.`;
+        card.appendChild(note);
+
+        return card;
+      }
+
+      function renderCompareCharts(selectedItems) {
+        const chartWrap = document.createElement('div');
+        chartWrap.className = 'compare-charts';
+
+        const currentPts = currentRatingPoints(selectedItems);
+        const rdsOnPts = conductionRdsOnPoints(selectedItems);
+        const vceSatPts = conductionVceSatPoints(selectedItems);
+
+        chartWrap.append(
+          renderBarChartCard('Current Rating Comparison', currentPts, 'Current (A)'),
+          renderConductionChartCard('Conduction Metric Comparison', rdsOnPts, vceSatPts)
+        );
+
+        const plotted = new Set([
+          ...currentPts.map(p => p.item._dashboardId),
+          ...rdsOnPts.map(p => p.item._dashboardId),
+          ...vceSatPts.map(p => p.item._dashboardId)
+        ]);
+        const hasUnplottable = selectedItems.some(item => !plotted.has(item._dashboardId));
+        if (hasUnplottable) {
+          const warning = document.createElement('div');
+          warning.className = 'plot-warning';
+          warning.textContent = 'Some selected items need datasheets before they can be plotted completely.';
+          compareBody.appendChild(warning);
+        }
+        compareBody.appendChild(chartWrap);
+      }
+
+      function renderCompareModal() {
+        const selectedItems = compareItems();
+        compareBody.innerHTML = '';
+        renderCompareCharts(selectedItems);
+
+        const tableEl = document.createElement('table');
+        tableEl.className = 'compare-table';
+
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        const fieldHead = document.createElement('th');
+        fieldHead.textContent = 'Field';
+        headRow.appendChild(fieldHead);
+
+        selectedItems.forEach(item => {
+          const th = document.createElement('th');
+          th.textContent = item.part_number || item.display_name || '-';
+          headRow.appendChild(th);
+        });
+
+        thead.appendChild(headRow);
+        tableEl.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        compareFields.forEach(([field, label]) => {
+          const row = document.createElement('tr');
+          const labelCell = document.createElement('td');
+          labelCell.textContent = label;
+          row.appendChild(labelCell);
+
+          selectedItems.forEach(item => {
+            const valueCell = document.createElement('td');
+            appendCompareValue(valueCell, getFieldValue(item, field), item);
+            row.appendChild(valueCell);
+          });
+
+          tbody.appendChild(row);
+        });
+
+        tableEl.appendChild(tbody);
+        compareBody.appendChild(tableEl);
+      }
+
+      function openCompare() {
+        if (selectedCompareIds.size < 2) return;
+        renderCompareModal();
+        compareModal.hidden = false;
+      }
+
+      function closeCompare() {
+        compareModal.hidden = true;
+      }
+
+      function selectedPartItems() {
+        return compareItems().filter(item => item.data_level === 'part' && item.part_spec_id);
+      }
+
+      function numberOrNull(value) {
+        return value === '' || value === null || value === undefined ? null : Number(value);
+      }
+
+      async function deleteSelectedParts() {
+        const targets = selectedPartItems();
+        if (!targets.length) return;
+
+        const response = await fetch('/api/part-specs/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ part_spec_ids: targets.map(item => item.part_spec_id) })
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          alert(result.error || 'Failed to delete selected part rows.');
+          return;
+        }
+
+        const deletedIds = new Set(targets.map(item => item._dashboardId));
+        items = items.filter(item => !deletedIds.has(item._dashboardId));
+        deletedIds.forEach(id => selectedCompareIds.delete(id));
+        if (deletedIds.has(selectedItemId)) selectedItemId = null;
+        refreshFilterOptions();
+        render();
+        renderDetail();
+      }
+
+      function openEditModal() {
+        const [item] = selectedPartItems();
+        if (!item || selectedCompareIds.size !== 1) return;
+
+        editError.hidden = true;
+        editError.textContent = '';
+        editPartNumber.value = item.part_number || '';
+        editProductFamily.value = item.product_family || '';
+        editPackage.value = displayValue(item, 'package') === '-' ? '' : displayValue(item, 'package');
+        editDatasheetStatus.value = item.datasheet_status || '';
+        editReviewStatus.value = item.review_status || '';
+        editVoltageRating.value = getFieldValue(item, 'electrical_ratings.voltage_rating_v') ?? '';
+        editCurrentRating.value = getFieldValue(item, 'electrical_ratings.current_rating_a') ?? '';
+        editRdsOn.value = getFieldValue(item, 'electrical_ratings.rds_on_mohm') ?? '';
+        editVceSat.value = getFieldValue(item, 'electrical_ratings.vce_sat_v') ?? '';
+        editModal.hidden = false;
+      }
+
+      function closeEditModal() {
+        editModal.hidden = true;
+      }
+
+      async function saveEdit() {
+        const [item] = selectedPartItems();
+        if (!item || selectedCompareIds.size !== 1) return;
+
+        const patch = {
+          part_number: editPartNumber.value.trim(),
+          product_family: editProductFamily.value.trim(),
+          datasheet_status: editDatasheetStatus.value.trim(),
+          review_status: editReviewStatus.value.trim(),
+          thermal_package: {
+            ...(item.thermal_package || {}),
+            package: editPackage.value.trim()
+          },
+          package: editPackage.value.trim(),
+          electrical_ratings: {
+            ...(item.electrical_ratings || {}),
+            voltage_rating_v: numberOrNull(editVoltageRating.value),
+            current_rating_a: numberOrNull(editCurrentRating.value),
+            rds_on_mohm: numberOrNull(editRdsOn.value),
+            vce_sat_v: numberOrNull(editVceSat.value)
+          }
+        };
+
+        if (!patch.part_number) {
+          editError.textContent = 'Part number is required.';
+          editError.hidden = false;
+          return;
+        }
+
+        saveEditButton.disabled = true;
+        try {
+          const response = await fetch('/api/part-specs/update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ part_spec_id: item.part_spec_id, patch })
+          });
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.error || 'Failed to update part row.');
+          }
+
+          Object.assign(item, normalizePartRows([result])[0]);
+          closeEditModal();
+          refreshFilterOptions();
+          render();
+          renderDetail();
+        } catch (error) {
+          editError.textContent = error.message || 'Failed to update part row.';
+          editError.hidden = false;
+        } finally {
+          saveEditButton.disabled = false;
+        }
+      }
+
+      function splitPartCandidates(partNumber) {
+        return String(partNumber || '')
+          .split('/')
+          .map(part => part.trim())
+          .filter(Boolean);
+      }
+
+      function resetDatasheetModal() {
+        datasheetCandidateSummary.innerHTML = '';
+        partChoiceList.innerHTML = '';
+        datasheetFileInput.value = '';
+        datasheetError.hidden = true;
+        datasheetError.textContent = '';
+      }
+
+      function renderSummaryLine(label, value) {
+        const row = document.createElement('div');
+        const labelEl = document.createElement('strong');
+        labelEl.textContent = `${label}: `;
+        row.append(labelEl, document.createTextNode(textValue(value)));
+        return row;
+      }
+
+      function openDatasheetModal() {
+        const item = selectedItem();
+        if (!item) return;
+
+        resetDatasheetModal();
+        datasheetCandidateSummary.append(
+          renderSummaryLine('Selected candidate', displayValue(item, 'data_level')),
+          renderSummaryLine('Product family', item.product_family),
+          renderSummaryLine('Part number', item.part_number)
+        );
+
+        const parts = splitPartCandidates(item.part_number);
+        const targetParts = parts.length ? parts : [textValue(item.part_number)];
+
+        targetParts.forEach((part, index) => {
+          const label = document.createElement('label');
+          label.className = 'part-choice';
+
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'target-part';
+          input.value = part;
+          input.checked = index === 0;
+
+          const span = document.createElement('span');
+          span.textContent = part;
+
+          label.append(input, span);
+          partChoiceList.appendChild(label);
+        });
+
+        datasheetModal.hidden = false;
+      }
+
+      function closeDatasheetModal() {
+        datasheetModal.hidden = true;
+      }
+
+      function parentContext(parent) {
+        return {
+          parent_id: parent.id,
+          company: parent.company,
+          component_group: parent.component_group,
+          device_category: parent.device_category,
+          product_family: parent.product_family,
+          part_number: parent.part_number,
+          voltage_range_text: parent.voltage_range_text,
+          current_range_text: parent.current_range_text,
+          rds_on_range_text: parent.rds_on_range_text,
+          vce_sat_v: parent.vce_sat_v,
+          package: parent.package,
+          applications: parent.applications,
+          key_features: parent.key_features,
+          source_document: parent.source_document,
+          source_page: parent.source_page
+        };
+      }
+
+      function buildExtractedPartItem(parent, extracted, fileName) {
+        const source = extracted.source || {};
+        return {
+          ...parent,
+          ...extracted,
+          data_level: 'part',
+          parent_id: extracted.parent_id || parent.id,
+          company: extracted.company || parent.company,
+          component_group: extracted.component_group || parent.component_group,
+          device_category: extracted.device_category || parent.device_category,
+          product_family: extracted.product_family || parent.product_family,
+          part_number: extracted.part_number,
+          voltage_range_text: parent.voltage_range_text,
+          current_range_text: parent.current_range_text,
+          rds_on_range_text: parent.rds_on_range_text,
+          vce_sat_v: parent.vce_sat_v,
+          package: extracted.thermal_package?.package || parent.package,
+          applications: parent.applications,
+          key_features: parent.key_features,
+          source_document: parent.source_document,
+          source_page: parent.source_page,
+          datasheet_status: 'ready',
+          review_status: extracted.review_status || 'draft',
+          datasheet_file_name: source.datasheet_file_name || fileName,
+          spec_source: 'datasheet',
+          _dashboardId: `part-spec:${extracted.part_spec_id || `local-${partItemCounter += 1}`}`
+        };
+      }
+
+      async function attachDatasheet() {
+        const parent = selectedItem();
+        const selectedPart = partChoiceList.querySelector('input[name="target-part"]:checked');
+        const file = datasheetFileInput.files[0];
+
+        datasheetError.hidden = true;
+        datasheetError.textContent = '';
+
+        if (!parent || !selectedPart) {
+          datasheetError.textContent = 'Choose one target part.';
+          datasheetError.hidden = false;
+          return;
+        }
+
+        if (!file) {
+          datasheetError.textContent = 'Select a datasheet PDF file.';
+          datasheetError.hidden = false;
+          return;
+        }
+
+        attachDatasheetButton.disabled = true;
+        attachDatasheetButton.textContent = 'Extracting...';
+
+        try {
+          const formData = new FormData();
+          formData.append('target_part_number', selectedPart.value);
+          formData.append('parent_id', parent.id);
+          formData.append('parent_context', JSON.stringify(parentContext(parent)));
+          formData.append('datasheet_pdf', file);
+
+          const response = await fetch('/api/extract-datasheet', {
+            method: 'POST',
+            body: formData
+          });
+          const contentType = response.headers.get('content-type') || '';
+          if (!contentType.includes('application/json')) {
+            throw new Error('Extraction API did not return JSON. Run the dashboard with: conda run -n mr python server.py');
+          }
+
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.error || 'Datasheet extraction failed.');
+          }
+
+          const partItem = buildExtractedPartItem(parent, result, file.name);
+          items.push(partItem);
+          selectedItemId = partItem._dashboardId;
+          closeDatasheetModal();
+          refreshFilterOptions();
+          render();
+          renderDetail();
+        } catch (error) {
+          datasheetError.textContent = error.message || 'Datasheet extraction failed.';
+          datasheetError.hidden = false;
+        } finally {
+          attachDatasheetButton.disabled = false;
+          attachDatasheetButton.textContent = 'Attach Datasheet';
+        }
+      }
+
+      async function loadJson(url) {
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`Failed to load ${url}: ${response.status} ${response.statusText}`);
+        }
+        return response.json();
+      }
+
+      function normalizeGroupRows(groupRows) {
+        return groupRows.map((item, index) => ({
+          ...item,
+          data_level: 'group',
+          id: item.id || `st_group_${String(index + 1).padStart(3, '0')}`,
+          parent_id: null,
+          display_name: item.display_name || item.part_number || item.product_family || '',
+          _dashboardId: item.id || `st_group_${String(index + 1).padStart(3, '0')}`
+        }));
+      }
+
+      function normalizePartRows(partRows) {
+        return partRows.map((item, index) => ({
+          ...item,
+          data_level: 'part',
+          parent_id: item.parent_id || item.parent_candidate_id || null,
+          _dashboardId: item._dashboardId || (item.part_spec_id ? `part-spec:${item.part_spec_id}` : `stored-part-${index}`)
+        }));
+      }
+
+      async function init() {
+        setFiltersDisabled(true);
+        loadingMessage.hidden = false;
+        errorMessage.hidden = true;
+        table.hidden = true;
+
+        try {
+          const [loadedItems, loadedPartSpecs, loadedColumns] = await Promise.all([
+            loadJson(DATA_URL),
+            loadJson(PART_SPECS_URL),
+            loadJson(COLUMNS_URL)
+          ]);
+
+          items = [
+            ...normalizeGroupRows(Array.isArray(loadedItems) ? loadedItems : []),
+            ...normalizePartRows(Array.isArray(loadedPartSpecs) ? loadedPartSpecs : [])
+          ];
+          columns = loadedColumns;
+
+          renderHeaders();
+          refreshFilterOptions();
+
+          Object.values(filters).forEach(control => control.addEventListener('input', render));
+          Object.values(filters).forEach(control => control.addEventListener('change', render));
+          tableHead.addEventListener('click', event => {
+            const button = event.target.closest('button[data-sort-field]');
+            if (button) sortBy(button.dataset.sortField);
+          });
+          compareButton.addEventListener('click', openCompare);
+          clearSelectionButton.addEventListener('click', clearCompareSelection);
+          deleteSelectedButton.addEventListener('click', deleteSelectedParts);
+          editSelectedButton.addEventListener('click', openEditModal);
+          closeCompareButton.addEventListener('click', closeCompare);
+          compareModal.addEventListener('click', event => {
+            if (event.target === compareModal) closeCompare();
+          });
+          closeEditButton.addEventListener('click', closeEditModal);
+          cancelEditButton.addEventListener('click', closeEditModal);
+          saveEditButton.addEventListener('click', saveEdit);
+          editModal.addEventListener('click', event => {
+            if (event.target === editModal) closeEditModal();
+          });
+          tableBody.addEventListener('click', event => {
+            const row = event.target.closest('tr[data-item-id]');
+            if (row) selectItem(row.dataset.itemId);
+          });
+          tableBody.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            const row = event.target.closest('tr[data-item-id]');
+            if (!row) return;
+            event.preventDefault();
+            selectItem(row.dataset.itemId);
+          });
+          addDatasheetButton.addEventListener('click', openDatasheetModal);
+          closeDatasheetButton.addEventListener('click', closeDatasheetModal);
+          cancelDatasheetButton.addEventListener('click', closeDatasheetModal);
+          attachDatasheetButton.addEventListener('click', attachDatasheet);
+          datasheetModal.addEventListener('click', event => {
+            if (event.target === datasheetModal) closeDatasheetModal();
+          });
+          editDetailButton.addEventListener('click', openInlineEdit);
+          cancelInlineEditButton.addEventListener('click', closeInlineEdit);
+          saveInlineEditButton.addEventListener('click', saveInlineEdit);
+          addPartButton.addEventListener('click', openAddPartModal);
+          closeAddPartButton.addEventListener('click', closeAddPartModal);
+          cancelAddPartButton.addEventListener('click', closeAddPartModal);
+          extractPartButton.addEventListener('click', extractPart);
+          closeReviewPartButton.addEventListener('click', closeReviewModal);
+          cancelReviewPartButton.addEventListener('click', closeReviewModal);
+          confirmAddPartButton.addEventListener('click', confirmAddPart);
+          addPartModal.addEventListener('click', e => { if (e.target === addPartModal) closeAddPartModal(); });
+          reviewPartModal.addEventListener('click', e => { if (e.target === reviewPartModal) closeReviewModal(); });
+
+          loadingMessage.hidden = true;
+          table.hidden = false;
+          setFiltersDisabled(false);
+          render();
+        } catch (error) {
+          loadingMessage.hidden = true;
+          setFiltersDisabled(true);
+          errorMessage.textContent = 'Could not load dashboard JSON files. Open this page through a local static server, for example: conda run -n mr python server.py, then visit http://localhost:8765/dashboard.html';
+          errorMessage.hidden = false;
+          console.error(error);
+        }
+      }
+
+      // ---- Global Add Part flow ----
+
+      function openAddPartModal() {
+        addPartNumberInput.value = '';
+        addPartPdfInput.value = '';
+        addPartError.hidden = true;
+        extractPartButton.disabled = false;
+        extractPartButton.textContent = 'Extract with Gemini';
+        addPartModal.hidden = false;
+      }
+
+      function closeAddPartModal() {
+        addPartModal.hidden = true;
+      }
+
+      async function extractPart() {
+        const partNumber = addPartNumberInput.value.trim();
+        const file = addPartPdfInput.files[0];
+        addPartError.hidden = true;
+
+        if (!partNumber) {
+          addPartError.textContent = 'Part Number is required.';
+          addPartError.hidden = false;
+          return;
+        }
+        if (!file) {
+          addPartError.textContent = 'Please select a PDF file.';
+          addPartError.hidden = false;
+          return;
+        }
+        if (!file.name.toLowerCase().endsWith('.pdf')) {
+          addPartError.textContent = 'Only PDF files are supported.';
+          addPartError.hidden = false;
+          return;
+        }
+
+        extractPartButton.disabled = true;
+        extractPartButton.innerHTML = '<span class="spinner"></span>Extracting…';
+
+        try {
+          const formData = new FormData();
+          formData.append('datasheet_pdf', file, file.name);
+          formData.append('target_part_number', partNumber);
+          formData.append('parent_id', '');
+          formData.append('parent_context', '{}');
+
+          const res = await fetch('/api/extract-datasheet', { method: 'POST', body: formData });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Extraction failed');
+
+          closeAddPartModal();
+          openReviewModal(data);
+        } catch (err) {
+          addPartError.textContent = String(err.message || err);
+          addPartError.hidden = false;
+          extractPartButton.disabled = false;
+          extractPartButton.textContent = 'Extract with Gemini';
+        }
+      }
+
+      function val(id) { return document.getElementById(id); }
+
+      function openReviewModal(extracted) {
+        reviewPartError.hidden = true;
+        const er = extracted.electrical_ratings || {};
+        const sw = extracted.switching_characteristics || {};
+        const src = extracted.source || {};
+
+        val('rp-part-number').value = extracted.part_number || '';
+        val('rp-product-family').value = extracted.product_family || '';
+        val('rp-component-group').value = extracted.component_group || '';
+        val('rp-device-category').value = extracted.device_category || '';
+        val('rp-voltage-rating').value = er.voltage_rating_v ?? '';
+        val('rp-voltage-range').value = extracted.voltage_range_text || '';
+        val('rp-current-rating').value = er.current_rating_a ?? '';
+        val('rp-current-range').value = extracted.current_range_text || '';
+        val('rp-rds-on').value = er.rds_on_mohm ?? '';
+        val('rp-rds-range').value = extracted.rds_on_range_text || '';
+        val('rp-vce-sat').value = er.vce_sat_v ?? '';
+        val('rp-package').value = (extracted.thermal_package || {}).package || extracted.package || '';
+        val('rp-gate-charge').value = sw.total_gate_charge_nc ?? '';
+        val('rp-trr').value = sw.reverse_recovery_charge_nc ?? '';
+        val('rp-applications').value = (extracted.applications || []).join(', ');
+        val('rp-key-features').value = (extracted.key_features || []).join(', ');
+        val('rp-datasheet-status').value = extracted.datasheet_status || 'ready';
+        val('rp-datasheet-file').value = src.datasheet_file_name || '';
+        val('rp-source-pages').textContent = (src.source_pages || []).join(', ') || '-';
+        val('rp-evidence-text').textContent = (src.evidence_text || []).join('\n') || '-';
+
+        // Store full extracted object for confirmAddPart to merge into
+        reviewPartModal._extracted = extracted;
+        reviewPartModal.hidden = false;
+      }
+
+      function closeReviewModal() {
+        reviewPartModal.hidden = true;
+        reviewPartModal._extracted = null;
+      }
+
+      function generateAddPartId() {
+        addPartCounter++;
+        return `st_part_add_${String(addPartCounter).padStart(3, '0')}`;
+      }
+
+      function confirmAddPart() {
+        reviewPartError.hidden = true;
+        const base = reviewPartModal._extracted || {};
+        const er = { ...(base.electrical_ratings || {}) };
+        const sw = { ...(base.switching_characteristics || {}) };
+        const src = { ...(base.source || {}) };
+
+        const num = (id) => { const v = val(id).value; return v !== '' ? Number(v) : null; };
+        const str = (id) => val(id).value.trim();
+        const arr = (id) => val(id).value.split(',').map(s => s.trim()).filter(Boolean);
+
+        er.voltage_rating_v = num('rp-voltage-rating');
+        er.current_rating_a = num('rp-current-rating');
+        er.rds_on_mohm = num('rp-rds-on');
+        er.vce_sat_v = num('rp-vce-sat');
+        sw.total_gate_charge_nc = num('rp-gate-charge');
+        sw.reverse_recovery_charge_nc = num('rp-trr');
+
+        const tp = { ...(base.thermal_package || {}), package: str('rp-package') };
+
+        const newId = generateAddPartId();
+        const newItem = {
+          ...base,
+          _dashboardId: newId,
+          id: newId,
+          data_level: 'part',
+          spec_source: 'datasheet',
+          datasheet_status: 'ready',
+          review_status: 'draft',
+          parent_id: base.parent_id || null,
+          part_number: str('rp-part-number'),
+          display_name: str('rp-part-number'),
+          product_family: str('rp-product-family'),
+          component_group: str('rp-component-group'),
+          device_category: str('rp-device-category'),
+          voltage_range_text: str('rp-voltage-range'),
+          current_range_text: str('rp-current-range'),
+          rds_on_range_text: str('rp-rds-range'),
+          applications: arr('rp-applications'),
+          key_features: arr('rp-key-features'),
+          electrical_ratings: er,
+          switching_characteristics: sw,
+          thermal_package: tp,
+          source: src,
+        };
+
+        items.push(newItem);
+        closeReviewModal();
+        refreshFilterOptions();
+        render();
+        selectItem(newId);
+      }
+
+      init();
+
+      // ─── Device Finder Chatbot ──────────────────────────────────────────
+
+      (function () {
+        const finderMessages = document.getElementById('finder-messages');
+        const finderInput    = document.getElementById('finder-query-input');
+        const finderSendBtn  = document.getElementById('finder-send-btn');
+        const finderExamples = document.getElementById('finder-examples');
+
+        // Wire up example buttons
+        finderExamples.querySelectorAll('.finder-example-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            finderInput.value = btn.textContent.trim();
+            finderInput.focus();
+          });
+        });
+
+        finderSendBtn.addEventListener('click', submitFinderQuery);
+        finderInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.shiftKey) submitFinderQuery();
+        });
+
+        function scrollToBottom() {
+          finderMessages.scrollTop = finderMessages.scrollHeight;
+        }
+
+        function appendMessage(content, side) {
+          // content can be a string or an Element
+          const wrapper = document.createElement('div');
+          wrapper.className = `finder-msg finder-msg-${side}`;
+          if (typeof content === 'string') {
+            const bubble = document.createElement('div');
+            bubble.className = `finder-bubble finder-bubble-${side}`;
+            bubble.innerHTML = content;
+            wrapper.appendChild(bubble);
+          } else {
+            wrapper.appendChild(content);
+          }
+          finderMessages.appendChild(wrapper);
+          scrollToBottom();
+          return wrapper;
+        }
+
+        function addThinkingIndicator() {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'finder-msg finder-msg-bot';
+          wrapper.id = 'finder-thinking-indicator';
+          const bubble = document.createElement('div');
+          bubble.className = 'finder-bubble finder-bubble-bot';
+          bubble.innerHTML = `<span class="finder-thinking">
+            Gemini parsing your query
+            <span class="finder-dots">
+              <span></span><span></span><span></span>
+            </span>
+          </span>`;
+          wrapper.appendChild(bubble);
+          finderMessages.appendChild(wrapper);
+          scrollToBottom();
+        }
+
+        function removeThinkingIndicator() {
+          const el = document.getElementById('finder-thinking-indicator');
+          if (el) el.remove();
+        }
+
+        // ── Core: get filter JSON from backend, then search dataset ──
+
+        async function submitFinderQuery() {
+          const query = finderInput.value.trim();
+          if (!query) return;
+
+          finderInput.value = '';
+          finderSendBtn.disabled = true;
+          finderInput.disabled = true;
+
+          appendMessage(escapeHtml(query), 'user');
+          addThinkingIndicator();
+
+          try {
+            const resp = await fetch('/api/device-finder', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ query }),
+            });
+
+            const data = await resp.json();
+            removeThinkingIndicator();
+
+            if (!resp.ok || data.error) {
+              appendBotError(`Server error: ${data.error || 'Unknown error'}`);
+              return;
+            }
+
+            const filters = data.filters || {};
+            const results = searchDataset(filters);
+            appendBotResponse(filters, results);
+
+          } catch (err) {
+            removeThinkingIndicator();
+            appendBotError(`Network error: ${err.message}`);
+          } finally {
+            finderSendBtn.disabled = false;
+            finderInput.disabled = false;
+            finderInput.focus();
+          }
+        }
+
+        function appendBotError(msg) {
+          const bubble = document.createElement('div');
+          bubble.className = 'finder-bubble finder-bubble-bot finder-bubble-error';
+          bubble.textContent = msg;
+          const wrapper = document.createElement('div');
+          wrapper.className = 'finder-msg finder-msg-bot';
+          wrapper.appendChild(bubble);
+          finderMessages.appendChild(wrapper);
+          scrollToBottom();
+        }
+
+        // ── Dataset search ────────────────────────────────────────────────
+
+        function getNumericValue(item, field) {
+          // field can be top-level or nested (electrical_ratings.*)
+          const direct = item[field];
+          if (direct !== null && direct !== undefined) return Number(direct);
+          const er = item.electrical_ratings || {};
+          if (er[field] !== undefined && er[field] !== null) return Number(er[field]);
+          return null;
+        }
+
+        function getVoltageRating(item) {
+          const v = item.voltage_rating_v;
+          if (v !== null && v !== undefined) return Number(v);
+          const er = item.electrical_ratings || {};
+          if (er.voltage_rating_v !== null && er.voltage_rating_v !== undefined) return Number(er.voltage_rating_v);
+          return null;
+        }
+
+        function getCurrentRating(item) {
+          const v = item.current_rating_a;
+          if (v !== null && v !== undefined) return Number(v);
+          const er = item.electrical_ratings || {};
+          if (er.current_rating_a !== null && er.current_rating_a !== undefined) return Number(er.current_rating_a);
+          return null;
+        }
+
+        function getRdsOn(item) {
+          const v = item.rds_on_mohm;
+          if (v !== null && v !== undefined) return Number(v);
+          const er = item.electrical_ratings || {};
+          if (er.rds_on_mohm !== null && er.rds_on_mohm !== undefined) return Number(er.rds_on_mohm);
+          return null;
+        }
+
+        function searchDataset(f) {
+          // Use the `items` array that is already loaded by the main dashboard code.
+          let pool = [...items];
+          const reasons = new Map(); // id → reason parts[]
+
+          const addReason = (item, text) => {
+            const id = item._dashboardId || item.id || item.part_spec_id || item.part_number;
+            if (!reasons.has(id)) reasons.set(id, []);
+            reasons.get(id).push(text);
+          };
+
+          let matched = pool.filter(item => {
+            const itemId = item._dashboardId || item.id || item.part_spec_id || item.part_number;
+            const reasonParts = [];
+
+            // component_group
+            if (f.component_group) {
+              if ((item.component_group || '').toLowerCase() !== f.component_group.toLowerCase()) return false;
+              reasonParts.push(`component_group = ${f.component_group}`);
+            }
+
+            // device_category (contains / case-insensitive)
+            if (f.device_category) {
+              const cat = (item.device_category || '').toLowerCase();
+              const want = f.device_category.toLowerCase();
+              if (!cat.includes(want) && !want.includes(cat)) return false;
+              reasonParts.push(`device_category contains "${f.device_category}"`);
+            }
+
+            // voltage filters
+            const voltage = getVoltageRating(item);
+            if (f.min_voltage_rating_v !== null && f.min_voltage_rating_v !== undefined && f.min_voltage_rating_v !== '') {
+              if (voltage === null || voltage < Number(f.min_voltage_rating_v)) return false;
+              reasonParts.push(`voltage ≥ ${f.min_voltage_rating_v} V`);
+            }
+            if (f.max_voltage_rating_v !== null && f.max_voltage_rating_v !== undefined && f.max_voltage_rating_v !== '') {
+              if (voltage === null || voltage > Number(f.max_voltage_rating_v)) return false;
+              reasonParts.push(`voltage ≤ ${f.max_voltage_rating_v} V`);
+            }
+            if (f.target_voltage_rating_v !== null && f.target_voltage_rating_v !== undefined && f.target_voltage_rating_v !== '') {
+              const tgt = Number(f.target_voltage_rating_v);
+              if (voltage === null || Math.abs(voltage - tgt) > tgt * 0.05) return false;
+              reasonParts.push(`voltage ≈ ${f.target_voltage_rating_v} V`);
+            }
+
+            // current
+            if (f.min_current_rating_a !== null && f.min_current_rating_a !== undefined && f.min_current_rating_a !== '') {
+              const current = getCurrentRating(item);
+              if (current === null || current < Number(f.min_current_rating_a)) return false;
+              reasonParts.push(`current ≥ ${f.min_current_rating_a} A`);
+            }
+
+            // RDS(on)
+            if (f.max_rds_on_mohm !== null && f.max_rds_on_mohm !== undefined && f.max_rds_on_mohm !== '') {
+              const rds = getRdsOn(item);
+              if (rds === null || rds > Number(f.max_rds_on_mohm)) return false;
+              reasonParts.push(`RDS(on) ≤ ${f.max_rds_on_mohm} mΩ`);
+            }
+
+            // datasheet_status
+            if (f.datasheet_status) {
+              if ((item.datasheet_status || '').toLowerCase() !== f.datasheet_status.toLowerCase()) return false;
+              reasonParts.push(`datasheet_status = ${f.datasheet_status}`);
+            }
+
+            // application_keyword
+            if (f.application_keyword) {
+              const kw = f.application_keyword.toLowerCase();
+              const apps = Array.isArray(item.applications) ? item.applications.join(' ').toLowerCase() : '';
+              const feat = Array.isArray(item.key_features) ? item.key_features.join(' ').toLowerCase() : '';
+              const ev   = (item.evidence_text || '').toLowerCase();
+              const cat  = (item.device_category || '').toLowerCase();
+              if (!apps.includes(kw) && !feat.includes(kw) && !ev.includes(kw) && !cat.includes(kw)) return false;
+              reasonParts.push(`application keyword "${f.application_keyword}"`);
+            }
+
+            if (reasonParts.length === 0) reasonParts.push('matches all active filters');
+            reasons.set(itemId, reasonParts);
+            return true;
+          });
+
+          // Sort
+          if (f.sort_by) {
+            const dir = (f.sort_order || 'asc') === 'desc' ? -1 : 1;
+            matched.sort((a, b) => {
+              let va = null, vb = null;
+              if (f.sort_by === 'voltage_rating_v')  { va = getVoltageRating(a); vb = getVoltageRating(b); }
+              else if (f.sort_by === 'current_rating_a') { va = getCurrentRating(a); vb = getCurrentRating(b); }
+              else if (f.sort_by === 'rds_on_mohm')  { va = getRdsOn(a); vb = getRdsOn(b); }
+              if (va === null && vb === null) return 0;
+              if (va === null) return 1;
+              if (vb === null) return -1;
+              return (va - vb) * dir;
+            });
+          }
+
+          return { matched, reasons };
+        }
+
+        // ── Render bot response ───────────────────────────────────────────
+
+        function escapeHtml(s) {
+          return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        function spec(label, value) {
+          if (value === null || value === undefined || value === '' || value === '-') return '';
+          return `<div class="finder-result-spec"><strong>${label}:</strong> ${escapeHtml(String(value))}</div>`;
+        }
+
+        function appendBotResponse(filters, { matched, reasons }) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'finder-msg finder-msg-bot';
+
+          if (matched.length === 0) {
+            const bubble = document.createElement('div');
+            bubble.className = 'finder-bubble finder-bubble-bot';
+            bubble.innerHTML = '<strong>No matching candidate found in the current ST dataset.</strong>';
+            wrapper.appendChild(bubble);
+          } else {
+            const bubble = document.createElement('div');
+            bubble.className = 'finder-bubble finder-bubble-bot';
+            bubble.innerHTML = `Found <strong>${matched.length}</strong> matching candidate${matched.length !== 1 ? 's' : ''} in the ST dataset:`;
+            wrapper.appendChild(bubble);
+
+            const resultsDiv = document.createElement('div');
+            resultsDiv.className = 'finder-results';
+
+            matched.forEach(item => {
+              const card = document.createElement('div');
+              card.className = 'finder-result-card';
+
+              const name = item.display_name || item.part_number || item.id || '—';
+              const level = item.data_level || 'group';
+              const itemId = item._dashboardId || item.id || item.part_spec_id || item.part_number;
+              const matchReasons = (reasons.get(itemId) || []).join(', ');
+
+              const voltage = item.voltage_range_text || (getVoltageRating(item) !== null ? getVoltageRating(item) + ' V' : null);
+              const current = item.current_range_text || (getCurrentRating(item) !== null ? getCurrentRating(item) + ' A' : null);
+              const rds     = item.rds_on_range_text  || (getRdsOn(item) !== null ? getRdsOn(item) + ' mΩ' : null);
+              const vce     = (item.vce_sat_v || item.electrical_ratings?.vce_sat_v);
+              const ds      = item.datasheet_status || '';
+
+              card.innerHTML = `
+                <div class="finder-result-title">
+                  <span class="finder-result-name">${escapeHtml(name)}</span>
+                  <span class="finder-result-level ${escapeHtml(level)}">${level.toUpperCase()}</span>
+                </div>
+                <div class="finder-result-specs">
+                  ${spec('Group', item.component_group)}
+                  ${spec('Type', item.device_category)}
+                  ${spec('Family', item.product_family)}
+                  ${spec('Voltage', voltage)}
+                  ${spec('Current', current)}
+                  ${spec('RDS(on)', rds)}
+                  ${vce !== null && vce !== undefined ? spec('VCE(sat)', vce + ' V') : ''}
+                  ${spec('Datasheet', ds)}
+                </div>
+                ${matchReasons ? `<div class="finder-result-reason">✓ Matched: ${escapeHtml(matchReasons)}</div>` : ''}
+              `;
+              resultsDiv.appendChild(card);
+            });
+
+            wrapper.appendChild(resultsDiv);
+          }
+
+          // Collapsible debug section
+          const debugId = `finder-debug-${Date.now()}`;
+          const debugToggle = document.createElement('button');
+          debugToggle.className = 'finder-debug-toggle';
+          debugToggle.textContent = '▶ Show parsed filter JSON (debug)';
+          debugToggle.setAttribute('aria-expanded', 'false');
+
+          const debugBox = document.createElement('pre');
+          debugBox.className = 'finder-debug-box';
+          debugBox.hidden = true;
+          debugBox.textContent = JSON.stringify(filters, null, 2);
+
+          debugToggle.addEventListener('click', () => {
+            const isOpen = debugBox.hidden;
+            debugBox.hidden = !isOpen;
+            debugToggle.textContent = isOpen ? '▼ Hide parsed filter JSON (debug)' : '▶ Show parsed filter JSON (debug)';
+            debugToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+
+          wrapper.appendChild(debugToggle);
+          wrapper.appendChild(debugBox);
+
+          finderMessages.appendChild(wrapper);
+          scrollToBottom();
+        }
+      })();
+    </script>
+</body>
+
+</html>

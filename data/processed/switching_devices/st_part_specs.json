@@ -1,0 +1,454 @@
+[
+  {
+    "data_level": "part",
+    "spec_source": "datasheet",
+    "part_number": "STx5N60DM2",
+    "company": "STMicroelectronics",
+    "component_group": "discrete",
+    "device_category": "High Voltage MOSFET",
+    "product_family": "DM2 / DM6",
+    "electrical_ratings": {
+      "voltage_rating_v": 600,
+      "current_rating_a": 3.5,
+      "rds_on_mohm": 1550,
+      "vce_sat_v": null,
+      "power_rating_w": 45
+    },
+    "switching_characteristics": {
+      "total_gate_charge_nc": 5.3,
+      "reverse_recovery_charge_nc": 109,
+      "turn_on_energy_uj": null,
+      "turn_off_energy_uj": null,
+      "rise_time_ns": 4.1,
+      "fall_time_ns": 19.8
+    },
+    "thermal_package": {
+      "junction_temp_max_c": 150,
+      "thermal_resistance_jc_c_per_w": 2.78,
+      "thermal_resistance_ja_c_per_w": null,
+      "package": "DPAK"
+    },
+    "gate_drive": {
+      "recommended_gate_voltage_v": "",
+      "gate_threshold_voltage_v": 4,
+      "max_gate_voltage_v": "±30 V"
+    },
+    "source": {
+      "datasheet_file_name": "std5n60dm2.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence_text": [
+        "N-channel 600 V, 1.38 Ω typ., 3.5 A MDmesh™™ DM2 Power MOSFET in a DPAK package",
+        "STD5N60DM2",
+        "VDS 600 V",
+        "RDS(on) max. 1.55 Ω",
+        "ID 3.5 A",
+        "PTOT 45 W",
+        "Package DPAK",
+        "Tj Operating junction temperature range -55 to 150 °C",
+        "VGS Gate-source voltage ±30 V",
+        "Rthj-case Thermal resistance junction-case 2.78 °C/W",
+        "VGS(th) Gate threshold voltage VDS = VGS, ID = 250 μΑ Typ. 4 V",
+        "Qg Total gate charge 5.3 nC",
+        "tr Rise time 4.1 ns",
+        "tf Fall time 19.8 ns",
+        "Qrr Reverse recovery charge ISD = 3.5 A, di/dt = 100 A/μs, VDD = 60 V Typ. 109 nC"
+      ]
+    },
+    "datasheet_status": "ready",
+    "review_status": "draft",
+    "part_spec_id": "st-part-1-stx5n60dm2",
+    "parent_id": "st_group_002"
+  },
+  {
+    "data_level": "part",
+    "spec_source": "datasheet",
+    "parent_id": "st_group_002",
+    "part_number": "STx6N60DM2",
+    "company": "STMicroelectronics",
+    "component_group": "discrete",
+    "device_category": "High Voltage MOSFET",
+    "product_family": "DM2 / DM6",
+    "electrical_ratings": {
+      "voltage_rating_v": 600.0,
+      "current_rating_a": 5.0,
+      "rds_on_mohm": 1100.0,
+      "vce_sat_v": null,
+      "power_rating_w": 60.0
+    },
+    "switching_characteristics": {
+      "total_gate_charge_nc": 6.2,
+      "reverse_recovery_charge_nc": 135.0,
+      "turn_on_energy_uj": null,
+      "turn_off_energy_uj": null,
+      "rise_time_ns": 5.6,
+      "fall_time_ns": 19.6
+    },
+    "thermal_package": {
+      "junction_temp_max_c": 150.0,
+      "thermal_resistance_jc_c_per_w": 2.08,
+      "thermal_resistance_ja_c_per_w": null,
+      "package": "DPAK"
+    },
+    "gate_drive": {
+      "recommended_gate_voltage_v": "",
+      "gate_threshold_voltage_v": 4.0,
+      "max_gate_voltage_v": "±25"
+    },
+    "source": {
+      "datasheet_file_name": "std6n60dm2.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence_text": [
+        "VDS 600 V (page 1)",
+        "V(BR)DSS Drain-source breakdown voltage VGS = 0 V, ID = 1 mA 600 V (page 3, Table 4)",
+        "ID 5 A (page 1)",
+        "ID Drain current (continuous) at Tcase = 25 °C 5 A (page 2, Table 1)",
+        "RDS(on) max. 1.10 Ω (page 1)",
+        "RDS(on) Static drain-source on-resistance VGS = 10 V, ID = 2.5 A 0.95 1.10 Ω (page 3, Table 4)",
+        "PTOT 60 W (page 1)",
+        "PTOT Total dissipation at Tcase = 25 °C 60 W (page 2, Table 1)",
+        "Qg Total gate charge 6.2 nC (page 3, Table 5)",
+        "Qrr Reverse recovery charge VDD = 60 V (see Figure 15. Test circuit for inductive load switching and diode recovery times) 135 nC (page 4, Table 7)",
+        "tr Rise time 5.6 ns (page 3, Table 6)",
+        "tf Fall time 19.6 ns (page 3, Table 6)",
+        "Tj Operating junction temperature range -55 to 150 °C (page 2, Table 1)",
+        "Rthj-case Thermal resistance junction-case 2.08 °C/W (page 2, Table 2)",
+        "DPAK (page 1)",
+        "VGS(th) Gate threshold voltage VDS = VGS, ID = 250 μΑ 3.25 4 4.75 V (page 3, Table 4)",
+        "VGS Gate-source voltage +25 V (page 2, Table 1)"
+      ]
+    },
+    "datasheet_status": "ready",
+    "review_status": "draft",
+    "part_spec_id": "st-part-st-group-002-stx6n60dm2"
+  },
+  {
+    "data_level": "part",
+    "spec_source": "datasheet",
+    "parent_id": "st_group_003",
+    "part_number": "SCTW90N65G2V",
+    "company": "STMicroelectronics",
+    "component_group": "discrete",
+    "device_category": "SiC MOSFET",
+    "product_family": "650 V SiC MOSFET G2 / G3",
+    "electrical_ratings": {
+      "voltage_rating_v": 650,
+      "current_rating_a": 119,
+      "rds_on_mohm": 18,
+      "vce_sat_v": null,
+      "power_rating_w": 565
+    },
+    "switching_characteristics": {
+      "total_gate_charge_nc": 157,
+      "reverse_recovery_charge_nc": 308,
+      "turn_on_energy_uj": 130,
+      "turn_off_energy_uj": 210,
+      "rise_time_ns": 38,
+      "fall_time_ns": 16
+    },
+    "thermal_package": {
+      "junction_temp_max_c": 200,
+      "thermal_resistance_jc_c_per_w": 0.31,
+      "thermal_resistance_ja_c_per_w": 40,
+      "package": "HiP247"
+    },
+    "gate_drive": {
+      "recommended_gate_voltage_v": "-5 to 18",
+      "gate_threshold_voltage_v": 3.2,
+      "max_gate_voltage_v": "-10 to 22"
+    },
+    "source": {
+      "datasheet_file_name": "sctw90n65g2v.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence_text": [
+        "Silicon carbide Power MOSFET 650 V, 119 A, 18 mΩ (typ., Tj = 25 °C)",
+        "VDS Drain-source voltage 650 V",
+        "ID Drain current (continuous) at Tc = 25 °C 119 A",
+        "RDS(on) Static drain-source on-resistance ... Typ. 18 mΩ",
+        "PTOT Total power dissipation at Tc = 25 °C 565 W",
+        "Qg Total gate charge ... Typ. 157 nC",
+        "Qrr Reverse recovery charge ... Typ. 308 nC",
+        "Eon Turn-on switching energy ... Typ. 130 μJ",
+        "Eoff Turn-off switching energy ... Typ. 210 μJ",
+        "tr Rise time ... Typ. 38 ns",
+        "tf Fall time ... Typ. 16 ns",
+        "TJ Operating junction temperature range -55 to 200 °C",
+        "Rthj-case Thermal resistance junction-case 0.31 °C/W",
+        "Rthj-amb Thermal resistance junction-ambient 40 °C/W",
+        "Package HiP247",
+        "Gate-source voltage (recommended operating values) -5 to 18",
+        "VGS(th) Gate threshold voltage ... Typ. 3.2 V",
+        "VGS Gate-source voltage -10 to 22 V"
+      ]
+    },
+    "datasheet_status": "ready",
+    "review_status": "draft",
+    "part_spec_id": "st-part-st-group-003-sctw90n65g2v"
+  },
+  {
+    "data_level": "part",
+    "spec_source": "datasheet",
+    "parent_id": "st_group_003",
+    "part_number": "SCTWA90N65G2V",
+    "company": "STMicroelectronics",
+    "component_group": "discrete",
+    "device_category": "SiC MOSFET",
+    "product_family": "650 V SiC MOSFET G2 / G3",
+    "electrical_ratings": {
+      "voltage_rating_v": 650.0,
+      "current_rating_a": 119.0,
+      "rds_on_mohm": 18.0,
+      "vce_sat_v": null,
+      "power_rating_w": 565.0
+    },
+    "switching_characteristics": {
+      "total_gate_charge_nc": 157.0,
+      "reverse_recovery_charge_nc": 308.0,
+      "turn_on_energy_uj": 130.0,
+      "turn_off_energy_uj": 210.0,
+      "rise_time_ns": 38.0,
+      "fall_time_ns": 16.0
+    },
+    "thermal_package": {
+      "junction_temp_max_c": 200.0,
+      "thermal_resistance_jc_c_per_w": 0.31,
+      "thermal_resistance_ja_c_per_w": 40.0,
+      "package": "HiP247 long leads"
+    },
+    "gate_drive": {
+      "recommended_gate_voltage_v": "-5 to 18",
+      "gate_threshold_voltage_v": 3.2,
+      "max_gate_voltage_v": "-10 to 22"
+    },
+    "source": {
+      "datasheet_file_name": "sctwa90n65g2v.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence_text": [
+        "Silicon carbide Power MOSFET 650 V, 18 mΩ typ., 119 A",
+        "Order code SCTWA90N65G2V VDS 650 V RDS(on) typ. 18 mΩ ID 119 A",
+        "Table 1. Absolute maximum ratings: VDS 650 V",
+        "Table 1. Absolute maximum ratings: ID Drain current (continuous) at Tc = 25 °C 119 A",
+        "Table 3. On/off states: RDS(on) Typ. 18 mΩ (VGS 18 V, ID = 50 A)",
+        "Table 1. Absolute maximum ratings: PTOT Total power dissipation at Tc = 25 °C 565 W",
+        "Table 4. Dynamic: Qg Total gate charge Typ. 157 nC",
+        "Table 7. Reverse SiC diode characteristics: Qrr Reverse recovery charge Typ. 308 nC",
+        "Table 5. Switching energy (inductive load): Eon Turn-on switching energy Typ. 130 µJ",
+        "Table 5. Switching energy (inductive load): Eoff Turn-off switching energy Typ. 210 µJ",
+        "Table 6. Switching times: tr Rise time Typ. 38 ns",
+        "Table 6. Switching times: tf Fall time Typ. 16 ns",
+        "Very high operating junction temperature capability (TJ = 200 °C)",
+        "Table 1. Absolute maximum ratings: Tj Operating junction temperature range -55 to 200 °C",
+        "Table 2. Thermal data: RthJC Thermal resistance, junction-to-case 0.31 °C/W",
+        "Table 2. Thermal data: RthJA Thermal resistance, junction-to-ambient 40 °C/W",
+        "in an HiP247 long leads package",
+        "Product summary: Package HiP247 long leads",
+        "Table 1. Absolute maximum ratings: VGS Gate-source voltage (recommended operating values) -5 to 18 V",
+        "Table 3. On/off states: VGS(th) Gate threshold voltage Typ. 3.2 V",
+        "Table 1. Absolute maximum ratings: VGS Gate-source voltage -10 to 22 V"
+      ]
+    },
+    "datasheet_status": "ready",
+    "review_status": "draft",
+    "part_spec_id": "st-part-st-group-003-sctwa90n65g2v"
+  },
+  {
+    "data_level": "part",
+    "spec_source": "datasheet",
+    "parent_id": null,
+    "part_number": "stgp8m120df3",
+    "company": "STMicroelectronics",
+    "component_group": "IGBT",
+    "device_category": "IGBT",
+    "product_family": "M series IGBTs",
+    "display_name": "stgp8m120df3",
+    "electrical_ratings": {
+      "voltage_rating_v": 1200.0,
+      "current_rating_a": 16.0,
+      "rds_on_mohm": null,
+      "vce_sat_v": 1.85,
+      "power_rating_w": 167.0
+    },
+    "switching_characteristics": {
+      "total_gate_charge_nc": 32.0,
+      "reverse_recovery_charge_nc": 870.0,
+      "turn_on_energy_uj": 390.0,
+      "turn_off_energy_uj": 370.0,
+      "rise_time_ns": 8.4,
+      "fall_time_ns": 136.0
+    },
+    "thermal_package": {
+      "junction_temp_max_c": 175.0,
+      "thermal_resistance_jc_c_per_w": 0.9,
+      "thermal_resistance_ja_c_per_w": 50.0,
+      "package": "TO-220"
+    },
+    "gate_drive": {
+      "recommended_gate_voltage_v": "15",
+      "gate_threshold_voltage_v": 6.0,
+      "max_gate_voltage_v": "±20"
+    },
+    "applications": [
+      "Industrial drives",
+      "UPS",
+      "Solar",
+      "Welding",
+      "General-purpose inverters"
+    ],
+    "key_features": [
+      "10 µs of minimum short-circuit withstand time",
+      "VCE(sat) = 1.85 V (typ.) @ Ic = 8 A",
+      "Tight parameter distribution",
+      "Positive VCE(sat) temperature coefficient",
+      "Low thermal resistance",
+      "Soft and very fast recovery antiparallel diode",
+      "Maximum junction temperature: TJ = 175 °C"
+    ],
+    "source": {
+      "datasheet_file_name": "stgp8m120df3.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence_text": [
+        "STGP8M120DF3",
+        "Datasheet",
+        "Trench gate field-stop, 1200 V, 8 A, low-loss M series IGBT in a TO-220 package",
+        "10 µs of minimum short-circuit withstand time",
+        "VCE(sat) = 1.85 V (typ.) @ Ic = 8 A",
+        "Tight parameter distribution",
+        "Positive VCE(sat) temperature coefficient",
+        "Low thermal resistance",
+        "Soft and very fast recovery antiparallel diode",
+        "Maximum junction temperature: TJ = 175 °C",
+        "Applications\nIndustrial drives\nUPS\nSolar\nWelding\nGeneral-purpose inverters",
+        "Description\nThis device is an IGBT developed using an advanced proprietary trench gate field-stop structure. The device is part of the M series IGBTs, which represent an optimal balance between inverter system performance and efficiency where low-loss and short-circuit functionality are essential. Furthermore, the positive VCE(sat) temperature coefficient and tight parameter distribution result in safer paralleling operation.",
+        "Product summary\nOrder code\nSTGP8M120DF3\nMarking\nG8M120DF3\nPackage\nTO-220",
+        "Table 1. Absolute maximum ratings\nSymbol Parameter Value Unit\nVCES Collector-emitter voltage (VGE = 0 V) 1200 V",
+        "Ic Continuous collector current at Tc = 25 °C 16 A",
+        "VGE Gate-emitter voltage ±20 V",
+        "PTOT Total dissipation at Tc = 25 °C 167 W",
+        "TJ Operating junction temperature range -55 to 175 °C",
+        "Table 2. Thermal data\nSymbol Parameter Value Unit\nRthJC Thermal resistance junction-case IGBT 0.9 °C/W",
+        "RthJA Thermal resistance junction-ambient 50 °C/W",
+        "Table 3. Static characteristics\nSymbol Parameter Test conditions Min. Typ. Max. Unit\nVCE(sat) Collector-emitter saturation voltage VGE = 15 V, IC = 8 A 1.85 2.3",
+        "VGE(th) Gate threshold voltage VCE = VGE, IC = 500 μΑ 5 6 7 V",
+        "Table 4. Dynamic characteristics\nSymbol Parameter Test conditions Min. Typ. Max. Unit\nQg Total gate charge Vcc = 960 V, Ic = 8 A, VGE = 0 to 15 V 32 nC",
+        "Table 5. IGBT switching characteristics (inductive load)\nSymbol Parameter Test conditions Min. Typ. Max. Unit\ntr Current rise time 8.4 ns",
+        "tf Current fall time 136 ns",
+        "Eon (1) Turn-on switching energy 0.39 mJ",
+        "Eoff (2) Turn-off switching energy 0.37 mJ",
+        "Table 6. Diode switching characteristics (inductive load)\nSymbol Parameter Test conditions Min. Typ. Max. Unit\nQrr Reverse recovery charge IF = 8 A, VR = 600 V, VGE = 15 V, RG = 33 Ω, di/dt = 1000 Α/μς 0.87 μC"
+      ]
+    },
+    "datasheet_status": "ready",
+    "review_status": "draft",
+    "part_spec_id": "st-part-stgp8m120df3"
+  },
+  {
+    "data_level": "part",
+    "spec_source": "datasheet",
+    "parent_id": null,
+    "part_number": "test",
+    "company": "STMicroelectronics",
+    "component_group": "Power MOSFET",
+    "device_category": "Power MOSFET",
+    "product_family": "Silicon carbide",
+    "display_name": "test",
+    "electrical_ratings": {
+      "voltage_rating_v": 1200.0,
+      "current_rating_a": 60.0,
+      "rds_on_mohm": 52.0,
+      "vce_sat_v": null,
+      "power_rating_w": 389.0
+    },
+    "switching_characteristics": {
+      "total_gate_charge_nc": 94.0,
+      "reverse_recovery_charge_nc": 102.0,
+      "turn_on_energy_uj": 790.0,
+      "turn_off_energy_uj": 243.0,
+      "rise_time_ns": 16.0,
+      "fall_time_ns": 14.0
+    },
+    "thermal_package": {
+      "junction_temp_max_c": 200.0,
+      "thermal_resistance_jc_c_per_w": 0.45,
+      "thermal_resistance_ja_c_per_w": 40.0,
+      "package": "HiP247"
+    },
+    "gate_drive": {
+      "recommended_gate_voltage_v": "-5 to 18",
+      "gate_threshold_voltage_v": 3.0,
+      "max_gate_voltage_v": "-10 to 22"
+    },
+    "applications": [
+      "Switching mode power supply",
+      "DC-DC converters",
+      "Industrial motor control"
+    ],
+    "key_features": [
+      "Very fast and robust intrinsic body diode",
+      "Extremely low gate charge and input capacitance",
+      "Very high operating junction temperature capability (TJ = 200 °C)"
+    ],
+    "source": {
+      "datasheet_file_name": "sctw60n120g2.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence_text": [
+        "Silicon carbide Power MOSFET 1200 V, 35 mΩ typ., 60 A in an HiP247 package",
+        "STMicroelectronics",
+        "VDS Drain-source voltage 1200 V",
+        "ID Drain current (continuous) at Tc = 25 °C 60 A",
+        "RDS(on) Static drain-source on-resistance 52 mΩ",
+        "Ртот Total power dissipation at Tc = 25 °C 389 W",
+        "Qg Total gate charge 94 nC",
+        "Qrr Reverse recovery charge 102 nC",
+        "Eon Turn-on switching energy 790 μJ",
+        "Eoff Turn-off switching energy 243 μJ",
+        "tr Rise time 16 ns",
+        "tf Fall time 14 ns",
+        "TJ Operating junction temperature range -55 to 200 °C",
+        "RthJC Thermal resistance, junction-to-case 0.45 °C/W",
+        "RthJA Thermal resistance, junction-to-ambient 40 °C/W",
+        "Package HiP247",
+        "VGS Gate-source voltage -10 to 22 V",
+        "Gate-source voltage (recommended operational values) -5 to 18 V",
+        "VGS(th) Gate threshold voltage 3.0 V",
+        "Switching mode power supply",
+        "DC-DC converters",
+        "Industrial motor control",
+        "Very fast and robust intrinsic body diode",
+        "Extremely low gate charge and input capacitance",
+        "Very high operating junction temperature capability (TJ = 200 °C)"
+      ]
+    },
+    "datasheet_status": "ready",
+    "review_status": "draft",
+    "part_spec_id": "st-part-test"
+  }
+]

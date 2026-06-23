@@ -1,0 +1,54 @@
+[
+  {
+    "label": "Company",
+    "field": "company"
+  },
+  {
+    "label": "Component Group",
+    "field": "component_group"
+  },
+  {
+    "label": "Device Type",
+    "field": "device_category"
+  },
+  {
+    "label": "Product Family",
+    "field": "product_family"
+  },
+  {
+    "label": "Part Number",
+    "field": "part_number"
+  },
+  {
+    "label": "Voltage Range",
+    "field": "voltage_range_text"
+  },
+  {
+    "label": "Current Range",
+    "field": "current_range_text"
+  },
+  {
+    "label": "RDS(on)",
+    "field": "rds_on_range_text"
+  },
+  {
+    "label": "VCE(sat)",
+    "field": "vce_sat_v"
+  },
+  {
+    "label": "Package",
+    "field": "package"
+  },
+  {
+    "label": "Applications",
+    "field": "applications"
+  },
+  {
+    "label": "Datasheet Status",
+    "field": "datasheet_status"
+  },
+  {
+    "label": "Review Status",
+    "field": "review_status"
+  }
+]
